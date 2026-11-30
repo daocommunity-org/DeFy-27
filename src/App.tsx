@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { Footer, Nav } from './components/Layout'
 import { Mark27 } from './components/Marks'
 import { Button } from './components/ui'
@@ -89,6 +90,7 @@ export default function App() {
       <Nav />
       <Pages />
       <Footer />
+      <Analytics />
     </RouterProvider>
   )
 }
