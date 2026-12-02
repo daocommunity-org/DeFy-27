@@ -55,6 +55,7 @@ export type CurrentSponsor = Brand & { tier: 'title' | 'sponsor' | 'platform' | 
 export const CURRENT_SPONSORS: CurrentSponsor[] = [
   { name: 'ElevenLabs', logo: L('current/elevenlabs.svg'), href: 'https://elevenlabs.io', tier: 'sponsor', role: 'Sponsor', weight: 3, mono: true },
   { name: 'CodeCrafters', logo: L('current/codecrafters.svg'), href: 'https://codecrafters.io', tier: 'sponsor', role: 'Sponsor', weight: 3, mono: true },
+  { name: 'PurpleRain', logo: L('current/purplerain.png'), href: 'https://purplerain.tech', tier: 'sponsor', role: 'Sponsor', weight: 3, mono: true },
   { name: 'Heap Heap Hurray', logo: L('current/heapheaphurray.png'), href: 'https://dub.sh/i7rsRPz', tier: 'media', role: 'Official Newsletter Partner', weight: 2 },
   { name: 'MLH', logo: L('current/mlh.svg'), href: 'https://mlh.io', tier: 'community', role: 'Community partner', weight: 2, mono: true },
 ]
