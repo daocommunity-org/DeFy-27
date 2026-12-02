@@ -14,7 +14,7 @@ const META: Record<Route, { title: string; description: string; path: string }> 
   '/': {
     title: "DeFy'27 · 24-hour Web3 & Blockchain Hackathon · VIT Chennai, 9–10 Jan 2027",
     description:
-      "DeFy'27 is a free 24-hour Web3 and blockchain hackathon at VIT Chennai, 9–10 January 2027. Teams of 4–6 build a product and its business model, and the top 10 pitch for winner and runner-up. Registrations open on Unstop.",
+      "DeFy'27 is a free 24-hour Web3 and blockchain hackathon at VIT Chennai, 9–10 January 2027. Teams of 4–6 build a product and its business model, and the top 10 pitch for a winner and runner-up in each track. Registrations open on Unstop.",
     path: '/',
   },
   '/sponsor': {

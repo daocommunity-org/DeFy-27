@@ -145,7 +145,7 @@ function About() {
           </div>
           <div className="statpanel__row">
             <span className="statpanel__v">{EVENT.finalists}</span>
-            <span className="statpanel__k">teams picked from those {EVENT.shortlisted} to pitch for winner and runner-up</span>
+            <span className="statpanel__k">teams picked from those {EVENT.shortlisted} to pitch for a winner and runner-up in each track</span>
           </div>
           <div className="statpanel__row">
             <span className="statpanel__v">
@@ -216,7 +216,7 @@ function Prizes() {
             <span className="redact" style={{ ['--w' as string]: '2.4em' }} />
             <span className="redact" style={{ ['--w' as string]: '1.6em' }} />
           </span>
-          <span className="pool__s">Revealing soon. Prizes for the winner and the runner-up, plus sponsor bounties per track.</span>
+          <span className="pool__s">Revealing soon. Prizes for a winner and a runner-up in each track, plus sponsor bounties.</span>
           <GlyphField cell={18} density={0.92} className="pool__field" />
         </div>
         <ul className="perks">
@@ -290,7 +290,7 @@ function Selection() {
     { k: 'Step 3', t: 'Shortlist', d: `Judges shortlist the top ${EVENT.perTrack} teams in each track. Only these ${EVENT.shortlisted} teams are invited to VIT Chennai, and each must RSVP.`, who: `${EVENT.perTrack} per track` },
     { k: 'Step 4', t: 'Round 2 · on campus', d: `The ${EVENT.shortlisted} shortlisted teams build their prototype and pitch deck on campus, overnight.`, who: `${EVENT.shortlisted} teams` },
     { k: 'Step 5', t: 'Top 10', d: `From the ${EVENT.shortlisted} teams on campus, judges pick the top ${EVENT.finalists} overall.`, who: `${EVENT.finalists} teams` },
-    { k: 'Step 6', t: 'Pitch + winners', d: `The top ${EVENT.finalists} pitch to the judges, who pick the winner and runner-up.`, who: '2 winners' },
+    { k: 'Step 6', t: 'Pitch + winners', d: `The top ${EVENT.finalists} pitch to the judges, who pick a winner and runner-up in each track.`, who: '2 per track' },
   ]
   return (
     <Frame id="selection">
@@ -566,7 +566,7 @@ function FinalCall() {
         <div className="final__card chamfer" data-reveal>
           <p className="final__k">Block #027 is open</p>
           <h2 className="final__t">Registrations are open.</h2>
-          <p className="final__s">Free entry. Teams of 4–6. Register by {EVENT.registrationClosesLabel} and submit your idea in Round 1. The top {EVENT.perTrack} teams per track build at VIT Chennai for 24 hours, and the top {EVENT.finalists} pitch for winner and runner-up.</p>
+          <p className="final__s">Free entry. Teams of 4–6. Register by {EVENT.registrationClosesLabel} and submit your idea in Round 1. The top {EVENT.perTrack} teams per track build at VIT Chennai for 24 hours, and the top {EVENT.finalists} pitch for a winner and runner-up in each track.</p>
           <div className="final__cta">
             <RegisterButton size="lg" />
           </div>
