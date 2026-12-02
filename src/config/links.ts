@@ -13,6 +13,8 @@ export const LINKS = {
   whatsappCommunity: 'https://chat.whatsapp.com/HM7x66noOUj1Ab8qtXXOqP' as string | null,
   /** Heap Heap Hurray signup (their tracking link for our site and socials; signups are counted through it). */
   newsletter: 'https://dub.sh/i7rsRPz',
+  /** ElevenLabs hacker guide (their docs links + hacker feedback form). Share with every participant. */
+  elevenlabsGuide: 'https://docs.google.com/document/d/1mCh5MtOzBw0aJpurQVUmIVFfPMAHW3MjNemE-LNiMto/edit?usp=sharing',
   /** Shortlisted teams after Round 1. null → button hidden. */
   shortlistedTeams: null as string | null,
   /** MLH Code of Conduct. */

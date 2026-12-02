@@ -1256,6 +1256,7 @@ html.lenis, html.lenis body { height: auto; }
 .guide__steps a { color: inherit; text-underline-offset: 4px; }
 .guide__steps strong { font-weight: 600; }
 .guide__next { margin: 12px 0 28px; max-width: 42ch; color: var(--muted); }
+.guide__next a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
 .qsheet { position: relative; background: var(--panel); border-top: 1px solid var(--line-2); padding: clamp(24px, 3.4vw, 44px); }
 .qsheet::after { content: ''; position: absolute; top: 0; right: 0; width: 12px; height: 12px; background: var(--lime); }
 .qsheet__k { display: block; font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lime); }
