@@ -10,10 +10,13 @@ export const EVENT = {
   venue: 'M.G. Auditorium, VIT Chennai',
   city: 'VIT Chennai',
   format: '24-hour Web3 hackathon',
-  /** Selection: Round 1 shortlists this many teams to VIT Chennai; judges then
-   *  pick this many finalists in EACH track, only from those shortlisted teams. */
+  /** Selection: Round 1 shortlists `perTrack` teams in each of the 3 tracks
+   *  (`shortlisted` in all) to VIT Chennai. At the hackathon, judges pick the
+   *  top `finalists` of those teams overall; they pitch, and judges pick a
+   *  winner and a runner-up. */
+  perTrack: 10,
   shortlisted: 30,
-  finalistsPerTrack: 10,
+  finalists: 10,
   /** Registrations on Unstop close at the end of this day (IST). */
   registrationCloses: new Date('2026-12-15T23:59:59+05:30').getTime(),
   registrationClosesLabel: '15 December 2026',
@@ -28,7 +31,8 @@ export const EVENT = {
 }
 
 const EVENT_SHORTLISTED = EVENT.shortlisted
-const EVENT_FINALISTS = EVENT.finalistsPerTrack
+const EVENT_PER_TRACK = EVENT.perTrack
+const EVENT_FINALISTS = EVENT.finalists
 
 export type Round = {
   id: string
@@ -47,7 +51,7 @@ export const ROUNDS: Round[] = [
     label: 'Round 1 · Online',
     when: '11 Nov – 15 Dec',
     title: 'Idea submission',
-    body: `Every registered team answers the Round 1 questions on Unstop. Judges shortlist the top ${EVENT_SHORTLISTED} teams and invite them to VIT Chennai.`,
+    body: `Every registered team answers the Round 1 questions on Unstop. Judges shortlist ${EVENT_PER_TRACK} teams per track, ${EVENT_SHORTLISTED} in all, and invite them to VIT Chennai.`,
     from: EVENT.submissionsOpen,
     to: EVENT.submissionsClose,
   },
@@ -56,7 +60,7 @@ export const ROUNDS: Round[] = [
     label: 'Round 2 · 9–10 Jan',
     when: '9–10 January',
     title: '24-hour hackathon',
-    body: `Only the ${EVENT_SHORTLISTED} shortlisted teams build here, on campus, for 24 hours. From them, judges pick ${EVENT_FINALISTS} finalists in each track.`,
+    body: `Only the ${EVENT_SHORTLISTED} shortlisted teams build here, on campus, for 24 hours. From them, judges pick the top ${EVENT_FINALISTS} teams for the finals.`,
     from: EVENT.start,
     to: new Date('2027-01-10T14:00:00+05:30').getTime(),
   },
@@ -65,7 +69,7 @@ export const ROUNDS: Round[] = [
     label: 'Round 2 · finals',
     when: '10 January',
     title: 'Pitching finals',
-    body: `The ${EVENT_FINALISTS} finalists in each track pitch their prototype and business model for the Grand Prize.`,
+    body: `The top ${EVENT_FINALISTS} teams pitch their prototype and business model to the judges, who pick the winner and the runner-up.`,
     from: new Date('2027-01-10T14:00:00+05:30').getTime(),
     to: EVENT.end,
   },
@@ -73,13 +77,13 @@ export const ROUNDS: Round[] = [
 
 export const AGENDA = [
   { day: 'Sat 9 Jan', items: ['Inauguration', 'Speaker sessions', 'Hacking begins', 'Initial judging', 'Overnight hacking'] },
-  { day: 'Sun 10 Jan', items: ['Final judging', 'Hacking ends', 'Pitching finals + winners'], highlight: 'Pitching finals + winners' },
+  { day: 'Sun 10 Jan', items: ['Final judging', 'Hacking ends', 'Top 10 pitch to the judges', 'Winner + runner-up'], highlight: 'Winner + runner-up' },
 ]
 
 export const PILLARS = [
   { title: 'Build', body: 'Working Web3 prototypes, not slideware.' },
   { title: 'Pitch', body: 'A business model and an investor-style pitch to a judging panel.' },
-  { title: 'Launch', body: `${EVENT_FINALISTS} finalists per track, ready for partnership or investment.` },
+  { title: 'Launch', body: `The top ${EVENT_FINALISTS} teams pitch to judges and partners, ready for partnership or investment.` },
 ]
 
 // PROVISIONAL: DeFy'26's tracks carried forward. Swap once Core confirms '27 tracks.
@@ -121,7 +125,7 @@ export const FAQS = [
   { q: 'How is Round 1 judged?', a: `On ${CRITERIA.map((c) => c.toLowerCase()).join(', ')}.` },
   {
     q: 'How does selection work?',
-    a: `Judges shortlist the top ${EVENT_SHORTLISTED} teams from Round 1. Those teams RSVP and build for 24 hours at VIT Chennai in Round 2. From those teams only, judges pick ${EVENT_FINALISTS} finalists in each track, who pitch for the Grand Prize. You can’t reach the finals without being shortlisted and attending.`,
+    a: `From Round 1, judges shortlist ${EVENT_PER_TRACK} teams in each track, ${EVENT_SHORTLISTED} in all. Those teams RSVP and build for 24 hours at VIT Chennai in Round 2. From those ${EVENT_SHORTLISTED}, judges pick the top ${EVENT_FINALISTS} teams, who pitch to the judges for the winner and runner-up spots. You can’t reach the finals without being shortlisted and attending.`,
   },
   { q: 'What happens if we’re shortlisted?', a: 'You’ll be notified, and your team then completes the RSVP to confirm it will attend Round 2 in person.' },
   { q: 'Can we change our idea after Round 1?', a: 'No. The project you build in Round 2 must match your Round 1 submission and the track you chose.' },
@@ -129,7 +133,7 @@ export const FAQS = [
   { q: 'How big can my team be?', a: 'Teams of 4 to 6. Mix developers, designers and someone who can pitch the business: judges score both.' },
   { q: 'Is there an entry fee?', a: 'No. Registering and competing are both free.' },
   { q: 'When and where is DeFy’27?', a: `Round 1 is online until ${EVENT.submissionsCloseLabel}. Round 2 runs 9–10 January 2027 at M.G. Auditorium, VIT Chennai. Dates are tentative: any change will be announced on Unstop.` },
-  { q: 'What do finalists pitch?', a: 'Both the working prototype and the business behind it. Finalists present an investor-style pitch to the judging panel for the Grand Prize.' },
+  { q: 'What do the top 10 teams pitch?', a: 'Both the working prototype and the business behind it, in an investor-style pitch to the judges. The judges then pick the winner and the runner-up.' },
   { q: 'Is there a code of conduct?', a: 'Yes. DeFy’27 follows the MLH Code of Conduct. Every participant, mentor, judge and sponsor agrees to it when they take part.' },
   { q: 'Who organises DeFy?', a: 'The DAO Community and BIC, VIT Chennai’s entrepreneurship club. DeFy’27 is the 4th edition.' },
 ]

@@ -16,8 +16,8 @@ const items = () => [
   'Web3 × Business',
   'VIT Chennai',
   '9–10 Jan 2027',
-  `Top ${EVENT.shortlisted} to VIT Chennai`,
-  `${EVENT.finalistsPerTrack} finalists per track`,
+  `${EVENT.perTrack} teams per track to VIT Chennai`,
+  `Top ${EVENT.finalists} pitch for the win`,
 ]
 
 export function Wire() {

@@ -40,7 +40,7 @@ export function Guide() {
 
           <h3 className="guide__h">Round 2, in person</h3>
           <p className="guide__next">
-            The top {EVENT.shortlisted} teams are notified, confirm by RSVP, and build the idea they submitted over 24 hours at {EVENT.city} on {EVENT.dates}.
+            The top {EVENT.perTrack} teams in each track ({EVENT.shortlisted} in all) are notified, confirm by RSVP, and build the idea they submitted over 24 hours at {EVENT.city} on {EVENT.dates}.
           </p>
           <RegisterButton />
         </div>

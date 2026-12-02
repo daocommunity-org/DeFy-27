@@ -141,11 +141,11 @@ function About() {
           </div>
           <div className="statpanel__row">
             <span className="statpanel__v">{EVENT.shortlisted}</span>
-            <span className="statpanel__k">teams shortlisted to build at VIT Chennai</span>
+            <span className="statpanel__k">teams shortlisted to build at VIT Chennai, {EVENT.perTrack} per track</span>
           </div>
           <div className="statpanel__row">
-            <span className="statpanel__v">{EVENT.finalistsPerTrack}</span>
-            <span className="statpanel__k">finalists per track, picked from the shortlisted teams</span>
+            <span className="statpanel__v">{EVENT.finalists}</span>
+            <span className="statpanel__k">teams picked from those {EVENT.shortlisted} to pitch for winner and runner-up</span>
           </div>
           <div className="statpanel__row">
             <span className="statpanel__v">
@@ -198,10 +198,10 @@ function Tracks() {
 const PERKS = [
   { k: 'Entry', v: 'Free', d: 'No fee to register, no fee to compete.' },
   { k: 'Bounties', v: 'Sponsor problem statements', d: 'Partners fund their own challenges, with prizes on top of the main pool.' },
-  { k: 'Mentors', v: 'Industry judges & mentors', d: 'Partners sit on the finalist panel and run workshops and talks.' },
+  { k: 'Mentors', v: 'Industry judges & mentors', d: 'Partners sit on the judging panel and run workshops and talks.' },
   { k: 'Careers', v: 'Get hired', d: 'Hiring partners see your work, your GitHub and your LinkedIn.' },
   { k: 'Swag', v: 'Stickers & swag', d: 'Stickers and swag for every team at the venue.' },
-  { k: 'Network', v: 'Investor-style pitch', d: 'The finalists in every track pitch to people who back startups.' },
+  { k: 'Network', v: 'Investor-style pitch', d: 'The top 10 teams pitch to people who back startups.' },
 ]
 
 function Prizes() {
@@ -216,7 +216,7 @@ function Prizes() {
             <span className="redact" style={{ ['--w' as string]: '2.4em' }} />
             <span className="redact" style={{ ['--w' as string]: '1.6em' }} />
           </span>
-          <span className="pool__s">Revealing soon. Grand Prize for the best product and pitch, plus sponsor bounties per track.</span>
+          <span className="pool__s">Revealing soon. Prizes for the winner and the runner-up, plus sponsor bounties per track.</span>
           <GlyphField cell={18} density={0.92} className="pool__field" />
         </div>
         <ul className="perks">
@@ -252,7 +252,7 @@ function HowItWorks() {
     <section className="how" id="how" data-hscroll>
       <div className="how__sticky">
         <div className="wrap how__head">
-          <SectionHead n="05" eyebrow="Timeline" title="Four blocks to the Grand Prize" />
+          <SectionHead n="05" eyebrow="Timeline" title="Four blocks to the win" />
           <div className="how__bar" aria-hidden="true">
             <span />
           </div>
@@ -287,14 +287,14 @@ function Selection() {
   const steps = [
     { k: 'Step 1', t: 'Register', d: `Every team registers on Unstop by ${EVENT.registrationClosesLabel}. Entry is free.`, who: 'All teams' },
     { k: 'Step 2', t: 'Round 1 · online', d: 'Every registered team answers the Round 1 questions on Unstop, from anywhere.', who: 'All teams' },
-    { k: 'Step 3', t: 'Shortlist', d: `Judges shortlist the top ${EVENT.shortlisted} teams. Only these teams are invited to VIT Chennai, and each must RSVP.`, who: `${EVENT.shortlisted} teams` },
+    { k: 'Step 3', t: 'Shortlist', d: `Judges shortlist the top ${EVENT.perTrack} teams in each track. Only these ${EVENT.shortlisted} teams are invited to VIT Chennai, and each must RSVP.`, who: `${EVENT.perTrack} per track` },
     { k: 'Step 4', t: 'Round 2 · on campus', d: `The ${EVENT.shortlisted} shortlisted teams build their prototype and pitch deck on campus, overnight.`, who: `${EVENT.shortlisted} teams` },
-    { k: 'Step 5', t: 'Finalists', d: `From the shortlisted teams only, judges pick ${EVENT.finalistsPerTrack} finalists in each track.`, who: `${EVENT.finalistsPerTrack} per track` },
-    { k: 'Step 6', t: 'Pitching finals', d: 'The finalists pitch their prototype and business model for the Grand Prize.', who: 'Finalists' },
+    { k: 'Step 5', t: 'Top 10', d: `From the ${EVENT.shortlisted} teams on campus, judges pick the top ${EVENT.finalists} overall.`, who: `${EVENT.finalists} teams` },
+    { k: 'Step 6', t: 'Pitch + winners', d: `The top ${EVENT.finalists} pitch to the judges, who pick the winner and runner-up.`, who: '2 winners' },
   ]
   return (
     <Frame id="selection">
-      <SectionHead n="06" eyebrow="Selection" title="Exactly how teams reach the finals" sub="No guesswork. Every finalist comes from the shortlisted teams who build at VIT Chennai." />
+      <SectionHead n="06" eyebrow="Selection" title="Exactly how teams reach the finals" sub="No guesswork. The top 10 come only from the shortlisted teams who build at VIT Chennai." />
       <ol className="funnel">
         {steps.map((s, i) => (
           <li key={s.k} className={`funnel__row${i === 4 ? ' is-key' : ''}`} style={{ ['--w' as string]: `${100 - i * 9}%`, ['--i' as string]: i }} data-reveal>
@@ -306,7 +306,7 @@ function Selection() {
         ))}
       </ol>
       <p className="funnel__note" data-reveal>
-        <strong>Important:</strong> the {EVENT.finalistsPerTrack} finalists in each track are chosen only from the {EVENT.shortlisted} shortlisted teams that come to VIT Chennai and take part in the 24-hour hackathon. If your team isn&rsquo;t shortlisted in Round 1, or doesn&rsquo;t attend the hackathon, it can&rsquo;t reach the finals.
+        <strong>Important:</strong> the top {EVENT.finalists} teams are chosen only from the {EVENT.shortlisted} shortlisted teams that come to VIT Chennai and take part in the 24-hour hackathon. If your team isn&rsquo;t shortlisted in Round 1, or doesn&rsquo;t attend the hackathon, it can&rsquo;t reach the finals.
       </p>
     </Frame>
   )
@@ -566,7 +566,7 @@ function FinalCall() {
         <div className="final__card chamfer" data-reveal>
           <p className="final__k">Block #027 is open</p>
           <h2 className="final__t">Registrations are open.</h2>
-          <p className="final__s">Free entry. Teams of 4–6. Register by {EVENT.registrationClosesLabel} and submit your idea in Round 1. The top {EVENT.shortlisted} teams build at VIT Chennai for 24 hours, and {EVENT.finalistsPerTrack} finalists per track pitch for the Grand Prize.</p>
+          <p className="final__s">Free entry. Teams of 4–6. Register by {EVENT.registrationClosesLabel} and submit your idea in Round 1. The top {EVENT.perTrack} teams per track build at VIT Chennai for 24 hours, and the top {EVENT.finalists} pitch for winner and runner-up.</p>
           <div className="final__cta">
             <RegisterButton size="lg" />
           </div>
