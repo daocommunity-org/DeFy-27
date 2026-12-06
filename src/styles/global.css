@@ -313,6 +313,16 @@ button { font: inherit; color: inherit; }
 .track__sponsor img { display: block; height: 26px; width: auto; transition: filter 0.3s; }
 .track:hover .track__sponsor span { color: var(--on-lime); }
 .track:hover .track__sponsor img { filter: brightness(0); }
+.xtrack { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 14px 28px; margin-top: 16px; padding: 22px 26px; background: var(--panel); color: inherit; text-decoration: none; transition: background 0.35s, color 0.35s; }
+.xtrack__k { font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lime); transition: color 0.3s; }
+.xtrack__logo { display: block; height: 24px; width: auto; transition: filter 0.3s; }
+.xtrack__body { color: var(--muted); line-height: 1.5; transition: color 0.3s; }
+.xtrack__body strong { color: var(--ink); font-weight: 500; transition: color 0.3s; }
+.xtrack__go { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; }
+.xtrack:hover { background: var(--lime); color: var(--on-lime); }
+.xtrack:hover .xtrack__k, .xtrack:hover .xtrack__body, .xtrack:hover .xtrack__body strong { color: var(--on-lime); }
+.xtrack:hover .xtrack__logo { filter: brightness(0); }
+@media (max-width: 860px) { .xtrack { grid-template-columns: 1fr; justify-items: start; } }
 .track__name { margin: auto 0 0; font-family: var(--f-display); font-weight: 300; text-transform: uppercase; font-size: clamp(1.3rem, 2.2vw, 1.85rem); line-height: 1.1; }
 .track__body { margin: 0; color: var(--muted); max-width: 32ch; transition: color 0.3s; }
 .track__go { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lime); }

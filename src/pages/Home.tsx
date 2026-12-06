@@ -195,6 +195,16 @@ function Tracks() {
         ))}
       </div>
       <p className="swipe" aria-hidden="true">Swipe through the tracks</p>
+      <a className="xtrack chamfer" href={LINKS.adaptionReferral} target="_blank" rel="noopener noreferrer" data-reveal>
+        <span className="xtrack__k">Sponsor track · open to every track</span>
+        <img className="xtrack__logo" src="/logos/current/adaption.svg" alt="Adaption" loading="lazy" />
+        <span className="xtrack__body">
+          <strong>Adaption track.</strong> Train your own AI model on Adaption and build it into your project. The best build on Adaption wins the Adaption prize.
+        </span>
+        <span className="xtrack__go">
+          Sign up through our link <Icon name="arrow" />
+        </span>
+      </a>
     </Frame>
   )
 }

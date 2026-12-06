@@ -15,6 +15,12 @@ export const LINKS = {
   newsletter: 'https://dub.sh/i7rsRPz',
   /** ElevenLabs hacker guide (their docs links + hacker feedback form). Share with every participant. */
   elevenlabsGuide: 'https://docs.google.com/document/d/1mCh5MtOzBw0aJpurQVUmIVFfPMAHW3MjNemE-LNiMto/edit?usp=sharing',
+  /** Adaption referral link (their tracking for our participants). Share with every participant. */
+  adaptionReferral: 'https://adaptionlabs.ai/app/auth/referral?ref=400d1a4214f7ca481c6b12b6',
+  /** Adaption's short product walkthrough video. */
+  adaptionWalkthrough: 'https://drive.google.com/file/d/1B7-xNt6iC5W-F-X0P4BMy9-3oJQ844M3/view?usp=sharing',
+  /** Adaption's step-by-step guide to training a model in their app. */
+  adaptionGuide: 'https://docs.adaptionlabs.ai/tutorials/autoscientist-app-walkthrough/',
   /** Shortlisted teams after Round 1. null → button hidden. */
   shortlistedTeams: null as string | null,
   /** MLH 2027 season trust badge target (India is in MLH's APAC region). */
