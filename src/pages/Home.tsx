@@ -180,6 +180,12 @@ function Tracks() {
             </div>
             <h3 className="track__name">{t.title}</h3>
             <p className="track__body">{t.body}</p>
+            {'sponsor' in t && (
+              <a className="track__sponsor" href={t.sponsor.href} target="_blank" rel="noopener noreferrer">
+                <span>Track sponsor</span>
+                <img src={t.sponsor.logo} alt={t.sponsor.name} loading="lazy" />
+              </a>
+            )}
             <span className="track__go">
               <Icon name={t.icon} />
               <span>Build here</span>

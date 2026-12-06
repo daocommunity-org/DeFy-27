@@ -17,6 +17,8 @@ export const LINKS = {
   elevenlabsGuide: 'https://docs.google.com/document/d/1mCh5MtOzBw0aJpurQVUmIVFfPMAHW3MjNemE-LNiMto/edit?usp=sharing',
   /** Shortlisted teams after Round 1. null → button hidden. */
   shortlistedTeams: null as string | null,
+  /** MLH 2027 season trust badge target (India is in MLH's APAC region). */
+  mlhBadge: 'https://mlh.io/apac?utm_source=apac-hackathon&utm_medium=TrustBadge&utm_campaign=2027-season&utm_content=white',
   /** MLH Code of Conduct. */
   mlhCodeOfConduct: 'https://mlh.io/code-of-conduct',
   /** Sponsorship deck PDF served from /public. Set to null to stop offering it. */
