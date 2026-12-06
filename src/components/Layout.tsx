@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { LINKS, SOCIALS } from '../config/links'
+import { CONTACT, LINKS, SOCIALS } from '../config/links'
 import { EVENT } from '../data/event'
 import { POWERED_BY } from '../data/sponsors'
 import { useNow } from '../lib/hooks'
@@ -206,6 +206,19 @@ export function Footer() {
               <Link to="/sponsor">Sponsor DeFy</Link>
               <Link to="/archive">Past editions</Link>
             </div>
+            <div>
+              <p className="foot__h">Contact</p>
+              {CONTACT.emails.map((e) => (
+                <a key={e} href={`mailto:${e}`}>
+                  {e}
+                </a>
+              ))}
+              {CONTACT.phones.map((p) => (
+                <a key={p.number} href={`tel:${p.number.replace(/\s/g, '')}`}>
+                  {p.name}: {p.number}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -225,6 +238,7 @@ export function Footer() {
           </div>
         </div>
 
+        <p className="foot__note">Photos and videos are taken at DeFy&rsquo;27 and may be published by DeFy&rsquo;27 and Major League Hacking (MLH). By attending, you agree to this.</p>
         <p className="foot__copy">© 2026 DeFy&rsquo;27 · The DAO Community × BIC · VIT Chennai</p>
       </div>
     </footer>

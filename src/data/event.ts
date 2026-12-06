@@ -112,7 +112,10 @@ export const RULES = [
   { k: 'Qualifying', v: 'Only teams that qualify in Round 1 are invited to Round 2, which is the final round.' },
   { k: 'In person', v: 'Round 2 is offline at VIT Chennai. Shortlisted teams must RSVP and attend.' },
   { k: 'Same project', v: 'In Round 2 you build the project you proposed in Round 1, in the same track.' },
+  { k: 'Full 24 hours', v: 'Every team in Round 2 hacks for the full 24 hours and is welcome to stay through the closing ceremony. Nobody is sent home during the event.' },
+  { k: 'AI tools', v: 'You may use generative AI and LLM tools, such as ChatGPT, Claude or GitHub Copilot, to build your project.' },
   { k: 'Conduct', v: 'Everyone taking part follows the MLH Code of Conduct.' },
+  { k: 'Photos', v: 'DeFy’27 and MLH take photos and videos at the venue and may publish them. By attending, you agree to this.' },
 ]
 
 export const FAQS = [
@@ -125,7 +128,7 @@ export const FAQS = [
   { q: 'How is Round 1 judged?', a: `On ${CRITERIA.map((c) => c.toLowerCase()).join(', ')}.` },
   {
     q: 'How does selection work?',
-    a: `From Round 1, judges shortlist ${EVENT_PER_TRACK} teams in each track, ${EVENT_SHORTLISTED} in all. Those teams RSVP and build for 24 hours at VIT Chennai in Round 2. From those ${EVENT_SHORTLISTED}, judges pick the top ${EVENT_FINALISTS} teams, who pitch to the judges for a winner and runner-up spot in each track. You can’t reach the finals without being shortlisted and attending.`,
+    a: `From Round 1, judges shortlist ${EVENT_PER_TRACK} teams in each track, ${EVENT_SHORTLISTED} in all. Those teams RSVP and build for 24 hours at VIT Chennai in Round 2. From those ${EVENT_SHORTLISTED}, judges pick the top ${EVENT_FINALISTS} teams, who pitch to the judges for a winner and runner-up spot in each track. You can’t reach the finals without being shortlisted and attending. Every shortlisted team hacks for the full 24 hours and is welcome to stay for the closing ceremony, whether or not it reaches the finals.`,
   },
   { q: 'What happens if we’re shortlisted?', a: 'You’ll be notified, and your team then completes the RSVP to confirm it will attend Round 2 in person.' },
   { q: 'Can we change our idea after Round 1?', a: 'No. The project you build in Round 2 must match your Round 1 submission and the track you chose.' },
@@ -134,6 +137,8 @@ export const FAQS = [
   { q: 'Is there an entry fee?', a: 'No. Registering and competing are both free.' },
   { q: 'When and where is DeFy’27?', a: `Round 1 is online until ${EVENT.submissionsCloseLabel}. Round 2 runs 9–10 January 2027 at M.G. Auditorium, VIT Chennai. Dates are tentative: any change will be announced on Unstop.` },
   { q: 'What do the top 10 teams pitch?', a: 'Both the working prototype and the business behind it, in an investor-style pitch to the judges. The judges then pick a winner and a runner-up in each track.' },
+  { q: 'Can I use AI tools?', a: 'Yes. You may use generative AI and LLM tools, such as ChatGPT, Claude or GitHub Copilot, to build your project.' },
+  { q: 'Will I be photographed?', a: 'Yes. DeFy’27 and Major League Hacking (MLH) take photos and videos at the venue and may publish them on their websites and social media. By attending, you agree to this.' },
   { q: 'Is there a code of conduct?', a: 'Yes. DeFy’27 follows the MLH Code of Conduct. Every participant, mentor, judge and sponsor agrees to it when they take part.' },
   { q: 'Who organises DeFy?', a: 'The DAO Community and BIC, VIT Chennai’s entrepreneurship club. DeFy’27 is the 4th edition.' },
 ]
