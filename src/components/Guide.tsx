@@ -30,11 +30,18 @@ export function Guide() {
               Answer the questions on Unstop and submit by <strong>{EVENT.submissionsCloseLabel}</strong>.
             </li>
             <li>
-              Subscribe free to{' '}
+              <strong>Required:</strong> subscribe free to{' '}
               <a href={LINKS.newsletter} target="_blank" rel="noopener noreferrer">
                 Heap Heap Hurray
               </a>
               , our official newsletter partner: Indian tech in under five minutes, every weekday morning. Then click the confirmation link in your inbox.
+            </li>
+            <li>
+              <strong>Required:</strong> sign up for Adaption through{' '}
+              <a href={LINKS.adaptionReferral} target="_blank" rel="noopener noreferrer">
+                our DeFy&rsquo;27 link
+              </a>
+              . You get 1,250 free credits to train your own AI model, and you need the account for the Adaption track.
             </li>
           </ol>
 
@@ -48,8 +55,7 @@ export function Guide() {
             : it links the docs you need to start hacking with ElevenLabs.
           </p>
           <p className="guide__next">
-            Training your own AI model? Sign up for Adaption through{' '}
-            <a href={LINKS.adaptionReferral} target="_blank" rel="noopener noreferrer">our DeFy&rsquo;27 link</a> for free credits, then watch the{' '}
+            New to Adaption? Watch the{' '}
             <a href={LINKS.adaptionWalkthrough} target="_blank" rel="noopener noreferrer">product walkthrough</a> and follow the{' '}
             <a href={LINKS.adaptionGuide} target="_blank" rel="noopener noreferrer">AutoScientist guide</a> to train your first model.
           </p>

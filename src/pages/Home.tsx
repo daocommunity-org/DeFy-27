@@ -199,10 +199,10 @@ function Tracks() {
         <span className="xtrack__k">Sponsor track · open to every track</span>
         <img className="xtrack__logo" src="/logos/current/adaption.svg" alt="Adaption" loading="lazy" />
         <span className="xtrack__body">
-          <strong>Adaption track.</strong> Train your own AI model on Adaption and build it into your project. The best build on Adaption wins the Adaption prize.
+          <strong>Adaption track.</strong> Train your own AI model on Adaption and build it into your project. The best build on Adaption wins $1,000 in credits and 3 months of Builder access for each member, plus swag.
         </span>
         <span className="xtrack__go">
-          Sign up through our link <Icon name="arrow" />
+          Get 1,250 free credits <Icon name="arrow" />
         </span>
       </a>
     </Frame>
@@ -220,6 +220,15 @@ const PERKS = [
   { k: 'Network', v: 'Investor-style pitch', d: 'The top 10 teams pitch to people who back startups.' },
 ]
 
+/** Credits are per member, so the $ totals assume full teams of 6:
+ *  ElevenLabs 6 × ($297 Pro + $897 Scale) + Adaption 6 × $1,000 = $13,164. */
+const PRIZE_LINES = [
+  { k: 'Cash', v: '₹50,000 across the winners and runners-up of the three tracks.' },
+  { k: 'ElevenLabs', v: 'Overall winning team: 3 months of Pro per member ($297 each). Best project built with ElevenLabs: 3 months of Scale per member ($897 each).' },
+  { k: 'Adaption', v: 'Adaption track winner: $1,000 in credits and 3 months of Builder access per member, plus Adaption swag.' },
+  { k: 'Everyone', v: '1 month of ElevenLabs Creator free, and 1,250 Adaption credits when you sign up through our link.' },
+]
+
 function Prizes() {
   return (
     <Frame id="prizes">
@@ -227,12 +236,17 @@ function Prizes() {
       <div className="prizes">
         <div className="pool chamfer" data-reveal>
           <span className="pool__k">Prize pool</span>
-          <span className="pool__v" aria-label="Revealing soon">
-            <span className="redact" style={{ ['--w' as string]: '1.1em' }} />
-            <span className="redact" style={{ ['--w' as string]: '2.4em' }} />
-            <span className="redact" style={{ ['--w' as string]: '1.6em' }} />
-          </span>
-          <span className="pool__s">Revealing soon. Prizes for a winner and a runner-up in each track, plus sponsor bounties.</span>
+          <span className="pool__v">₹50,000</span>
+          <span className="pool__plus">+ $13,000 in sponsor credits</span>
+          <span className="pool__s">Cash for a winner and a runner-up in each track, plus ElevenLabs and Adaption prizes for every member of the winning teams.</span>
+          <ul className="pool__list">
+            {PRIZE_LINES.map((p) => (
+              <li key={p.k}>
+                <span className="pool__lk">{p.k}</span>
+                <span>{p.v}</span>
+              </li>
+            ))}
+          </ul>
           <GlyphField cell={18} density={0.92} className="pool__field" />
         </div>
         <ul className="perks">

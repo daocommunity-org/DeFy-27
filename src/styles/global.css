@@ -352,6 +352,10 @@ button { font: inherit; color: inherit; }
 .redact:nth-child(2) { animation-delay: 0.4s; }
 .redact:nth-child(3) { animation-delay: 0.8s; }
 @keyframes redact { 50% { opacity: 0.45; } }
+.pool__plus { position: relative; font-family: var(--f-display); font-size: clamp(1rem, 1.8vw, 1.35rem); text-transform: uppercase; color: var(--lime); }
+.pool__list { position: relative; list-style: none; margin: auto 0 0; padding: 0; display: grid; gap: 10px; }
+.pool__list li { display: grid; grid-template-columns: 9ch 1fr; gap: 12px; font-size: 0.92rem; line-height: 1.45; color: var(--muted); }
+.pool__lk { font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime); padding-top: 0.25em; }
 .pool__s { position: relative; max-width: 36ch; color: var(--muted); }
 .perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
 .perk { position: relative; display: grid; gap: 6px; align-content: start; padding: 20px 0 24px; border-top: 1px solid var(--line-2); }
