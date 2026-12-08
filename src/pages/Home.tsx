@@ -221,9 +221,12 @@ const PERKS = [
 ]
 
 /** Credits are per member, so the $ totals assume full teams of 6:
- *  ElevenLabs 6 × ($297 Pro + $897 Scale) + Adaption 6 × $1,000 = $13,164. */
+ *  ElevenLabs 6 × ($297 Pro + $897 Scale) + Adaption 6 × $1,000 = $13,164,
+ *  plus Crouton's per-team credits, 3 tracks × ($2,000 + $1,000 + $300) = $9,900.
+ *  Total $23,064. */
 const PRIZE_LINES = [
   { k: 'Cash', v: '₹50,000 across the winners and runners-up of the three tracks.' },
+  { k: 'Crouton', v: 'Top 3 teams in every track: $2,000, $1,000 and $300 in Crouton Digital infrastructure credits ($9,900 in all).' },
   { k: 'ElevenLabs', v: 'Overall winning team: 3 months of Pro per member ($297 each). Best project built with ElevenLabs: 3 months of Scale per member ($897 each).' },
   { k: 'Adaption', v: 'Adaption track winner: $1,000 in credits and 3 months of Builder access per member, plus Adaption swag.' },
   { k: 'Everyone', v: '1 month of ElevenLabs Creator free, and 1,250 Adaption credits when you sign up through our link.' },
@@ -237,8 +240,8 @@ function Prizes() {
         <div className="pool chamfer" data-reveal>
           <span className="pool__k">Prize pool</span>
           <span className="pool__v">₹50,000</span>
-          <span className="pool__plus">+ $13,000 in sponsor credits</span>
-          <span className="pool__s">Cash for a winner and a runner-up in each track, plus ElevenLabs and Adaption prizes for every member of the winning teams.</span>
+          <span className="pool__plus">+ $23,000 in sponsor credits</span>
+          <span className="pool__s">Cash for a winner and a runner-up in each track, Crouton credits for the top 3 in each track, plus ElevenLabs and Adaption prizes for every member of the winning teams.</span>
           <ul className="pool__list">
             {PRIZE_LINES.map((p) => (
               <li key={p.k}>

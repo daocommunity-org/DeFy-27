@@ -58,6 +58,7 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
   { name: 'PurpleRain', logo: L('current/purplerain.png'), href: 'https://purplerain.tech', tier: 'sponsor', role: 'Sponsor', weight: 3, mono: true },
   { name: 'Unity', logo: L('current/unity.svg'), href: 'https://unity.com', tier: 'sponsor', role: 'Open Innovation track sponsor', weight: 3, mono: true },
   { name: 'Adaption', logo: L('current/adaption.svg'), href: 'https://adaptionlabs.ai', tier: 'sponsor', role: 'Adaption track sponsor', weight: 3, mono: true },
+  { name: 'Crouton Digital', logo: L('current/crouton.png'), href: 'https://crouton.digital', tier: 'sponsor', role: 'Infrastructure sponsor', weight: 3, mono: true },
   { name: 'Heap Heap Hurray', logo: L('current/heapheaphurray.png'), href: 'https://dub.sh/i7rsRPz', tier: 'media', role: 'Official Newsletter Partner', weight: 2 },
   { name: 'MLH', logo: L('current/mlh.svg'), href: 'https://mlh.io', tier: 'community', role: 'Community partner', weight: 2, mono: true },
 ]
