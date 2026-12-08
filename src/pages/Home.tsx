@@ -27,43 +27,30 @@ const FACTS = [
 ]
 
 function Hero() {
+  const reg = LINKS.register
   return (
-    <section className="hero hero--count" id="home">
+    <section className="hero hero--center" id="home">
       <div className="hero__art" aria-hidden="true">
         <div className="hero__field" data-speed="-0.1">
           <GlyphField cell={26} solids={false} />
         </div>
       </div>
 
-      {/* Masthead line, then the countdown as the one big thing, then the
-          tagline and CTA on a base line. Facts and backers sit below the fold. */}
       <div className="wrap hero__in">
-        <div className="hero__mast">
-          <h1 className="hero__mark">
-            <DefyWordmark className="hero__defy" title="" />
-            <Mark27 className="hero__27" title="" />
-            <span className="sr">DeFy&rsquo;27: 24-hour Web3 and blockchain hackathon at VIT Chennai</span>
-          </h1>
-          <p className="hero__when">
-            <span>{EVENT.dates}</span>
-            <span>{EVENT.venue}</span>
+        <a className="hbadge" href={reg ?? '/#register'} {...(reg ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+          <span className="hbadge__dot" aria-hidden="true" />
+          <span className="hbadge__k">Registrations open</span>
+          <span className="hbadge__v">Closes {EVENT.registrationClosesShort}</span>
+        </a>
+        <h1 className="hero__mark">
+          <DefyWordmark className="hero__defy" title="" />
+          <Mark27 className="hero__27" title="" />
+          <span className="sr">DeFy&rsquo;27: 24-hour Web3 and blockchain hackathon at VIT Chennai</span>
+        </h1>
+        <div className="hero__row">
+          <p className="hero__title">
+            24 hours to build the next block of Web3, <span className="lime">and the business that runs on it.</span>
           </p>
-        </div>
-
-        <div className="hero__count">
-          <Countdown variant="hero" />
-        </div>
-
-        <div className="hero__base">
-          <div className="hero__say">
-            <p className="hero__title">24 hours to build the next block of Web3, and the business that runs on it.</p>
-            <a className="hnews" href={LINKS.newsletter} target="_blank" rel="noopener noreferrer">
-              <img className="hnews__mark" src="/logos/current/heapheaphurray-mark.png" alt="" width="16" height="16" />
-              <span>
-                Newsletter partner <b>Heap Heap Hurray</b>: the tech actually worth knowing. <u>Subscribe free</u>
-              </span>
-            </a>
-          </div>
           <div className="hero__cta">
             <RegisterButton size="lg" />
             <Link to="/sponsor" className="hero__link">
@@ -71,6 +58,12 @@ function Hero() {
             </Link>
           </div>
         </div>
+        <a className="hnews" href={LINKS.newsletter} target="_blank" rel="noopener noreferrer">
+          <img className="hnews__mark" src="/logos/current/heapheaphurray-mark.png" alt="" width="16" height="16" />
+          <span>
+            Newsletter partner <b>Heap Heap Hurray</b>: the tech actually worth knowing. <u>Subscribe free</u>
+          </span>
+        </a>
       </div>
 
       <div className="hero__foot">

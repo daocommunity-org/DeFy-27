@@ -535,23 +535,20 @@ button { font: inherit; color: inherit; }
 .final { position: relative; overflow: hidden; background: var(--lime); padding-block: clamp(90px, 12vw, 170px); }
 .final__field { position: absolute; left: 0; right: 0; top: -10%; bottom: -10%; opacity: 0.9; }
 .final__in { position: relative; display: grid; place-items: center; }
-.final__card { --cut: 24px; width: min(980px, 100%); display: grid; justify-items: center; gap: 0; padding: clamp(32px, 5vw, 60px); text-align: center; background: var(--bg); }
+.final__card { --cut: 24px; width: min(760px, 100%); display: grid; justify-items: center; gap: 0; padding: clamp(32px, 5vw, 60px); text-align: center; background: var(--bg); }
 .final__k { margin: 0; font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lime); }
 .final__t { margin: 16px 0 0; font-family: var(--f-display); font-weight: 300; text-transform: uppercase; font-size: clamp(1.6rem, 4.4vw, 3.4rem); line-height: 1.08; }
 .final__s { margin: 20px 0 30px; max-width: 46ch; color: var(--muted); }
 .final__cd { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); width: 100%; display: grid; justify-items: center; }
 
-/* Countdown: plain big digits, small labels, lime colons. Nothing else.
-   --cd sets the digit size and everything scales from it. */
-.cd { --cd: clamp(2.2rem, 5.4vw, 4.2rem); display: grid; justify-items: center; gap: clamp(14px, 2vw, 20px); width: 100%; }
-.cd__lbl { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
-.cd__units { display: flex; align-items: flex-start; justify-content: center; }
-.cd__group { display: flex; align-items: flex-start; }
-.cd__unit { display: grid; justify-items: center; gap: 12px; }
-.cd__cell { display: flex; }
-.cd__num { display: inline-block; width: 1.1em; text-align: center; font-family: var(--f-display); font-weight: 300; font-size: var(--cd); line-height: 0.8; color: var(--ink); font-variant-numeric: tabular-nums; }
-.cd__k { font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); }
-.cd__sep { flex: none; padding: 0 0.14em; font-family: var(--f-display); font-weight: 300; font-size: var(--cd); line-height: 0.8; color: var(--lime); opacity: 0.6; }
+.cd { display: grid; gap: 8px; }
+.cd__lbl { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
+.cd__units { display: flex; }
+.cd__unit { position: relative; display: grid; justify-items: start; padding-right: clamp(14px, 2vw, 24px); }
+.cd__num { font-family: var(--f-display); font-weight: 200; font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; animation: tick 0.4s steps(3); }
+@keyframes tick { from { opacity: 0.2; } }
+.cd__k { margin-top: 6px; font-family: var(--f-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+.cd__sep { position: absolute; right: clamp(3px, 0.6vw, 8px); top: 0; font-family: var(--f-display); font-weight: 200; font-size: clamp(1.4rem, 2.8vw, 2.2rem); line-height: 1; color: var(--lime); opacity: 0.6; }
 .cd__state { font-family: var(--f-display); font-weight: 300; text-transform: uppercase; font-size: 1rem; color: var(--lime); }
 
 /* ─── footer ──────────────────────────────────────────────────── */
@@ -1035,11 +1032,7 @@ a.copyrow__val:hover { color: var(--lime); }
   .faq .shead { margin-bottom: 22px; }
   .acc__h button { padding: 18px 0; font-size: 1rem; }
   .final { padding-block: 56px; }
-  .final__card { padding: 28px 14px; }
-  /* phones: 2 x 2 grid of cells, no colons */
-  .cd { --cd: clamp(2.2rem, 13.5vw, 3.4rem); }
-  .cd__units { display: grid; grid-template-columns: repeat(2, auto); gap: 18px 14px; }
-  .cd__sep { display: none; }
+  .final__card { padding: 28px 20px; }
   .final__t { font-size: 1.35rem; }
   .final__s { font-size: 0.95rem; margin: 14px 0 22px; }
   .foot { padding-top: 44px; }
@@ -1347,60 +1340,3 @@ html.lenis, html.lenis body { height: auto; }
 .hnews:hover, .hnews:hover b { color: var(--ink); }
 .hnews:hover u { color: #ffd33d; border-color: #ffd33d; }
 @media (max-width: 760px) { .hnews { margin-top: 12px; font-size: 0.72rem; text-align: left; align-items: flex-start; } .hnews__mark { margin-top: 2px; } }
-
-/* ═══ HERO: countdown first ══════════════════════════════════════════
-   Three bands on one grid, left-aligned:
-   1. masthead: small wordmark left, date + venue right, hairline under
-   2. the countdown, full width, the only big thing on the screen
-   3. base: tagline + newsletter left, Register + sponsor link right
-   The block fills the first screen; facts and backers start below it.
-   The glyph field is pushed into the bottom-right corner so it never sits
-   under the digits. */
-.hero--count .hero__art { -webkit-mask-image: radial-gradient(70% 80% at 100% 100%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 75%); mask-image: radial-gradient(70% 80% at 100% 100%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 75%); opacity: 0.7; }
-.hero--count .hero__in { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(28px, 5vh, 64px); min-height: min(100svh, 960px); padding-top: calc(var(--nav-h) + clamp(20px, 4vh, 48px)); padding-bottom: clamp(28px, 5vh, 56px); }
-
-/* date + venue sit beside the wordmark, so the right edge stays clear for the MLH season banner */
-.hero__mast { display: flex; align-items: flex-end; justify-content: flex-start; gap: 18px clamp(24px, 3vw, 44px); padding-bottom: clamp(14px, 2vh, 20px); border-bottom: 1px solid var(--line-2); }
-.hero--count .hero__mark { display: flex; align-items: flex-start; gap: 6px; margin: 0; }
-.hero--count .hero__defy { height: clamp(30px, 3vw, 46px); width: auto; }
-.hero--count .hero__27 { height: clamp(12px, 1.15vw, 18px); width: auto; }
-.hero__when { display: flex; gap: 0; margin: 0; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-bottom: 2px; }
-.hero__when span + span::before { content: '/'; margin: 0 12px; color: var(--lime); }
-
-.hero__count { container-type: inline-size; }
-.cd--hero { --cd: min(9.15cqw, 17svh); justify-items: stretch; gap: clamp(12px, 2vh, 20px); }
-.cd--hero .cd__lbl { display: flex; justify-content: space-between; gap: 16px; color: var(--lime); }
-.cd__at { color: var(--muted); }
-.cd--hero .cd__units { justify-content: flex-start; }
-.cd--hero .cd__unit { justify-items: start; }
-.cd--hero .cd__num:first-child { text-align: left; }
-
-.hero__base { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px 48px; padding-top: clamp(18px, 2.6vh, 26px); border-top: 1px solid var(--line-2); }
-.hero__say { display: grid; gap: 14px; justify-items: start; }
-.hero--count .hero__title { margin: 0; max-width: 34ch; font-family: var(--f-body); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.45; color: var(--ink); text-wrap: balance; }
-.hero--count .hnews { margin: 0; justify-content: flex-start; text-align: left; }
-.hero--count .hero__cta { margin: 0; flex-wrap: nowrap; gap: 28px; }
-
-@media (min-width: 761px) and (max-height: 760px) {
-  .hero--count .hero__in { gap: 20px; padding-top: calc(var(--nav-h) + 14px); padding-bottom: 20px; }
-}
-@media (max-width: 760px) {
-  .hero--count .hero__art { opacity: 0.55; }
-  .hero--count .hero__in { gap: 26px; justify-content: space-between; padding-top: calc(var(--nav-h) + 18px); padding-bottom: 28px; min-height: 100svh; }
-  .hero__mast { align-items: center; padding-bottom: 12px; }
-  .hero--count .hero__defy { height: 26px; }
-  .hero--count .hero__27 { height: 11px; }
-  /* the MLH banner covers the right side; the date is in the facts just below */
-  .hero__when { display: none; }
-  .cd__at { display: none; }
-  /* phones: two rows of two, no colons, so the digits stay big */
-  .cd--hero { --cd: min(19cqw, 9.6svh); gap: 14px; }
-  .cd--hero .cd__lbl { font-size: 0.6rem; letter-spacing: 0.14em; }
-  .cd--hero .cd__units { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; }
-  .cd--hero .cd__sep { display: none; }
-  .hero__base { grid-template-columns: 1fr; gap: 20px; }
-  .hero--count .hero__title { font-size: 1.05rem; }
-  .hero--count .hero__cta { flex-direction: column; align-items: stretch; gap: 14px; }
-  .hero--count .hero__cta .btn { width: 100%; }
-  .hero--count .hero__link { align-self: center; }
-}

@@ -12,7 +12,7 @@ function split(ms: number) {
 /** Counts to the next thing that matters: registrations closing, then
  *  hacking starting, then hacking ending. Renders "--" until mounted so a
  *  prerender never ships a stale number. `compact` is the one-line variant. */
-export function Countdown({ compact = false, variant }: { compact?: boolean; variant?: 'hero' }) {
+export function Countdown({ compact = false }: { compact?: boolean }) {
   const now = useNow(1000)
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
@@ -50,26 +50,18 @@ export function Countdown({ compact = false, variant }: { compact?: boolean; var
       </p>
     )
   return (
-    <div className={`cd${variant ? ` cd--${variant}` : ''}`} role="timer" aria-label={aria}>
+    <div className="cd" role="timer" aria-label={aria}>
       <p className="cd__lbl">
         {phase === 'live' && <span className="pulse" aria-hidden="true" />}
         {label}
-        {variant === 'hero' && phase === 'reg' && <span className="cd__at">{EVENT.submissionsCloseLabel}</span>}
       </p>
       <div className="cd__units" aria-hidden="true">
         {units.map((u, i) => (
-          <div className="cd__group" key={u.k}>
-            <div className={`cd__unit cd__unit--${u.s}`}>
-              <span className="cd__cell">
-                {/* one fixed-width span per digit so the numbers don't jiggle as they change */}
-                {(mounted ? u.v : '--'.padStart(u.v.length, '-')).split('').map((ch, j) => (
-                  <span className="cd__num" key={`${j}-${ch}`}>
-                    {ch}
-                  </span>
-                ))}
-              </span>
-              <span className="cd__k">{u.k}</span>
-            </div>
+          <div className="cd__unit" key={u.k}>
+            <span className="cd__num" key={mounted ? u.v : 'x'}>
+              {mounted ? u.v : '--'}
+            </span>
+            <span className="cd__k">{u.k}</span>
             {i < 3 && <span className="cd__sep">:</span>}
           </div>
         ))}
