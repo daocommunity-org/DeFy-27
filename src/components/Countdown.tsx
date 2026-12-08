@@ -52,16 +52,15 @@ export function Countdown({ compact = false, variant }: { compact?: boolean; var
   return (
     <div className={`cd${variant ? ` cd--${variant}` : ''}`} role="timer" aria-label={aria}>
       <p className="cd__lbl">
-        {(phase === 'live' || variant === 'hero') && <span className="pulse" aria-hidden="true" />}
+        {phase === 'live' && <span className="pulse" aria-hidden="true" />}
         {label}
-        {variant === 'hero' && <span className="cd__at">{phase === 'reg' ? `${EVENT.registrationClosesShort} · 23:59 IST` : 'VIT Chennai'}</span>}
       </p>
       <div className="cd__units" aria-hidden="true">
         {units.map((u, i) => (
           <div className="cd__group" key={u.k}>
             <div className={`cd__unit cd__unit--${u.s}`}>
-              <span className="cd__cell chamfer">
-                {/* one span per digit so only the digit that changed re-animates */}
+              <span className="cd__cell">
+                {/* one fixed-width span per digit so the numbers don't jiggle as they change */}
                 {(mounted ? u.v : '--'.padStart(u.v.length, '-')).split('').map((ch, j) => (
                   <span className="cd__num" key={`${j}-${ch}`}>
                     {ch}
@@ -70,18 +69,10 @@ export function Countdown({ compact = false, variant }: { compact?: boolean; var
               </span>
               <span className="cd__k">{u.k}</span>
             </div>
-            {i < 3 && <span className="cd__sep" />}
+            {i < 3 && <span className="cd__sep">:</span>}
           </div>
         ))}
       </div>
-      {variant === 'hero' && (
-        // 60 blocks, one per second left in the current minute: drains, refills
-        <div className="cd__bar" aria-hidden="true">
-          {Array.from({ length: 60 }, (_, i) => (
-            <span key={i} className={mounted && i < t.s ? 'on' : undefined} />
-          ))}
-        </div>
-      )}
     </div>
   )
 }
