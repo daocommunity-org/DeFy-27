@@ -74,6 +74,14 @@ export function Countdown({ compact = false, variant }: { compact?: boolean; var
           </div>
         ))}
       </div>
+      {variant === 'hero' && (
+        // 60 blocks, one per second left in the current minute: drains, refills
+        <div className="cd__bar" aria-hidden="true">
+          {Array.from({ length: 60 }, (_, i) => (
+            <span key={i} className={mounted && i < t.s ? 'on' : undefined} />
+          ))}
+        </div>
+      )}
     </div>
   )
 }

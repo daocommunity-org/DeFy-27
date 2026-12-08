@@ -29,7 +29,7 @@ const FACTS = [
 function Hero() {
   const reg = LINKS.register
   return (
-    <section className="hero hero--center" id="home">
+    <section className="hero hero--center hero--timer" id="home">
       <div className="hero__art" aria-hidden="true">
         <div className="hero__field" data-speed="-0.1">
           <GlyphField cell={26} solids={false} />

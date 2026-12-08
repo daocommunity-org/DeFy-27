@@ -1422,3 +1422,52 @@ html.lenis, html.lenis body { height: auto; }
   .cd--hero .cd__lbl { padding-bottom: 7px; }
   .cd--hero .cd__unit { gap: 6px; }
 }
+
+/* ═══ TIMER-FIRST HERO ═══════════════════════════════════════════════
+   The countdown is the hero: wordmark shrinks to a masthead above it, the
+   timer spans the stage (sized off its own width via container units and
+   capped by height), a 60-block seconds bar drains under it, and the
+   tagline + CTA sit on one line below. */
+.hero--timer { --defy-h: clamp(40px, 4.4vw, 70px); --stage: min(1180px, 100%); }
+.hero--timer .hero__in, .hero--center.hero--timer .hero__in:has(.hero__cd) { padding-top: calc(var(--nav-h) + clamp(18px, 3vh, 40px)); padding-bottom: clamp(18px, 3vh, 36px); }
+.hero--timer .hero__mark, .hero--center.hero--timer .hero__in:has(.hero__cd) .hero__mark { margin-top: clamp(18px, 2.6vh, 30px); }
+.hero--timer .hero__cd { width: var(--stage); container-type: inline-size; margin: clamp(22px, 3.6vh, 44px) auto 0; }
+.hero--timer .cd--hero { --cd: min(7.45cqw, 10.6svh); gap: clamp(12px, 1.8vh, 18px); }
+.hero--timer .cd--hero .cd__lbl { font-size: clamp(0.66rem, 0.9vw, 0.8rem); letter-spacing: 0.3em; padding-bottom: clamp(10px, 1.6vh, 16px); }
+.hero--timer .cd--hero .cd__k { font-size: clamp(0.58rem, 0.8vw, 0.72rem); }
+.hero--timer .hero__cd + .hero__row { width: var(--stage); margin-top: clamp(22px, 3.4vh, 40px); padding-top: clamp(18px, 2.6vh, 26px); border-top: 1px solid var(--line-2); }
+.hero--timer .hero__row .hero__title { max-width: 40ch; }
+
+.cd__bar { display: grid; grid-template-columns: repeat(60, 1fr); gap: 3px; width: 100%; height: 7px; }
+.cd__bar span { background: rgba(236, 240, 228, 0.07); }
+.cd__bar span.on { background: var(--lime); opacity: 0.55; }
+.cd__bar span.on:nth-child(5n) { opacity: 0.85; }
+/* the leading block (last lit one) burns bright */
+.cd__bar span.on:has(+ span:not(.on)), .cd__bar span.on:last-child { opacity: 1; box-shadow: 0 0 10px rgba(163, 245, 82, 0.8); }
+
+@media (max-width: 760px) {
+  .hero--timer { --defy-h: clamp(30px, 9vw, 42px); }
+  .hero--timer .hero__in, .hero--center.hero--timer .hero__in:has(.hero__cd) { padding-top: calc(var(--nav-h) + 14px); padding-bottom: 14px; }
+  .hero--timer .hero__mark, .hero--center.hero--timer .hero__in:has(.hero__cd) .hero__mark { margin-top: 14px; width: var(--lock-w); }
+  .hero--timer .hero__cd { width: 100%; margin-top: 18px; }
+  /* the timer label says the same thing, and the badge ran under the MLH banner */
+  .hero--timer .hbadge { display: none; }
+  /* phones: 2 x 2 grid of big cells */
+  .hero--timer .cd--hero { --cd: min(12.4cqw, 5.9svh); gap: 8px; }
+  .hero--timer .cd--hero .cd__units { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .hero--timer .cd--hero .cd__group, .hero--timer .cd--hero .cd__group:last-child { display: block; }
+  .hero--timer .cd--hero .cd__unit { justify-items: stretch; }
+  .hero--timer .cd--hero .cd__cell { justify-content: center; }
+  .hero--timer .cd--hero .cd__sep { display: none; }
+  .hero--timer .cd--hero .cd__lbl { font-size: 0.6rem; letter-spacing: 0.16em; }
+  .hero--timer .hero__cd + .hero__row { width: 100%; margin-top: 16px; padding-top: 0; border-top: 0; }
+  .cd__bar { gap: 2px; height: 5px; }
+}
+@media (min-width: 761px) and (max-height: 880px) {
+  .hero--center.hero--timer:has(.hero__cd) { --defy-h: clamp(36px, min(4.4vw, 6.6svh), 70px); }
+  .hero--timer .cd--hero { --cd: min(7.45cqw, 8.8svh); gap: 10px; }
+  .hero--timer .hero__in, .hero--center.hero--timer .hero__in:has(.hero__cd) { padding-top: calc(var(--nav-h) + 10px); padding-bottom: 14px; }
+  .hero--timer .hero__mark, .hero--center.hero--timer .hero__in:has(.hero__cd) .hero__mark { margin-top: 12px; }
+  .hero--timer .hero__cd { margin-top: 14px; }
+  .hero--timer .hero__cd + .hero__row { margin-top: 14px; padding-top: 14px; }
+}
