@@ -1360,3 +1360,65 @@ html.lenis, html.lenis body { height: auto; }
 .hnews:hover, .hnews:hover b { color: var(--ink); }
 .hnews:hover u { color: #ffd33d; border-color: #ffd33d; }
 @media (max-width: 760px) { .hnews { margin-top: 12px; font-size: 0.72rem; text-align: left; align-items: flex-start; } .hnews__mark { margin-top: 2px; } }
+
+/* ═══ HERO COUNTDOWN: HUD-style block timer locked to the wordmark width ═══
+   Cells drop the chamfer for lime corner brackets, a scan line sweeps down
+   each block, digits carry a faint lime bloom and seconds burn bright. */
+.hero__cd { width: var(--lock-w); max-width: 100%; margin: clamp(18px, 2.6vh, 30px) auto 0; }
+.hero__cd + .hero__row { margin-top: clamp(18px, 2.6vh, 28px); }
+@media (min-width: 761px) { .hero--center .hero__in:has(.hero__cd) { padding-top: calc(var(--nav-h) + clamp(20px, 3.4vh, 44px)); padding-bottom: clamp(20px, 3vh, 40px); } .hero--center .hero__in:has(.hero__cd) .hero__mark { margin-top: clamp(20px, 3vh, 36px); } }
+.cd--hero { --cd: calc(var(--lock-w) / 13.2); gap: 12px; }
+.cd--hero .cd__lbl { display: flex; justify-content: space-between; width: 100%; padding-bottom: 12px; border-bottom: 1px solid var(--line-2); font-size: 0.66rem; }
+.cd--hero .cd__lbl .pulse { margin-right: -2px; }
+.cd__at { margin-left: auto; color: var(--muted); letter-spacing: 0.18em; }
+.cd--hero .cd__units { width: 100%; justify-content: space-between; }
+.cd--hero .cd__group { flex: 1 1 0; justify-content: space-between; }
+.cd--hero .cd__group:last-child { flex: 0 0 auto; }
+.cd--hero .cd__cell {
+  --b: calc(var(--cd) * 0.2); --t: 2px;
+  clip-path: none;
+  background:
+    linear-gradient(var(--lime), var(--lime)) top left / var(--b) var(--t) no-repeat,
+    linear-gradient(var(--lime), var(--lime)) top left / var(--t) var(--b) no-repeat,
+    linear-gradient(var(--lime), var(--lime)) top right / var(--b) var(--t) no-repeat,
+    linear-gradient(var(--lime), var(--lime)) top right / var(--t) var(--b) no-repeat,
+    linear-gradient(var(--lime), var(--lime)) bottom left / var(--b) var(--t) no-repeat,
+    linear-gradient(var(--lime), var(--lime)) bottom left / var(--t) var(--b) no-repeat,
+    linear-gradient(var(--lime), var(--lime)) bottom right / var(--b) var(--t) no-repeat,
+    linear-gradient(var(--lime), var(--lime)) bottom right / var(--t) var(--b) no-repeat,
+    linear-gradient(180deg, rgba(20, 24, 17, 0.92), rgba(8, 9, 7, 0.92));
+  box-shadow: inset 0 0 0 1px rgba(236, 240, 228, 0.08);
+}
+/* scan line sweeping down the block */
+.cd--hero .cd__cell::after { top: 0; height: 38%; background: linear-gradient(180deg, transparent, rgba(163, 245, 82, 0.13) 70%, rgba(163, 245, 82, 0.32) 100%); box-shadow: none; animation: cdScan 2.8s steps(28) infinite; }
+.cd--hero .cd__group:nth-child(2) .cd__cell::after { animation-delay: -0.7s; }
+.cd--hero .cd__group:nth-child(3) .cd__cell::after { animation-delay: -1.4s; }
+.cd--hero .cd__group:nth-child(4) .cd__cell::after { animation-delay: -2.1s; animation-duration: 1s; animation-timing-function: steps(10); }
+@keyframes cdScan { from { transform: translateY(-100%); } to { transform: translateY(265%); } }
+.cd--hero .cd__num { text-shadow: 0 0 calc(var(--cd) * 0.3) rgba(163, 245, 82, 0.18); }
+.cd--hero .cd__unit--s .cd__cell { background-color: transparent; box-shadow: inset 0 0 0 1px rgba(163, 245, 82, 0.45), 0 0 calc(var(--cd) * 0.6) rgba(163, 245, 82, 0.18); }
+.cd--hero .cd__unit--s .cd__num { text-shadow: 0 0 calc(var(--cd) * 0.18) rgba(163, 245, 82, 0.7), 0 0 calc(var(--cd) * 0.5) rgba(163, 245, 82, 0.35); }
+.cd--hero .cd__k { justify-self: start; }
+@media (prefers-reduced-motion: reduce) { .cd--hero .cd__cell::after { animation: none; opacity: 0; } }
+@media (max-width: 760px) {
+  .hero__cd { width: 100%; margin-top: clamp(16px, 2.6svh, 24px); }
+  .hero__cd + .hero__row { margin-top: clamp(14px, 2.4svh, 22px); }
+  .cd--hero { --cd: clamp(1.4rem, 7.2vw, 2.2rem); gap: 10px; }
+  .cd--hero .cd__units { display: flex; gap: 0; }
+  .cd--hero .cd__sep { display: block; width: calc(var(--cd) * 0.3); }
+  .cd--hero .cd__lbl { font-size: 0.58rem; letter-spacing: 0.16em; padding-bottom: 8px; }
+  .cd__at { letter-spacing: 0.1em; }
+  .cd--hero .cd__k { font-size: 0.52rem; letter-spacing: 0.14em; }
+}
+/* short laptop screens: scale the wordmark (and the timer locked to it) by
+   height too, so wordmark + timer + facts + backers still fit in one view */
+@media (min-width: 761px) and (max-height: 880px) {
+  .hero--center:has(.hero__cd) { --defy-h: clamp(64px, min(10.8vw, 14.2svh), 168px); }
+  .hero--center .hero__in:has(.hero__cd) { padding-top: calc(var(--nav-h) + 12px); padding-bottom: 16px; }
+  .hero--center .hero__in:has(.hero__cd) .hero__mark { margin-top: 14px; }
+  .hero__cd { margin-top: 14px; }
+  .hero__cd + .hero__row { margin-top: 16px; }
+  .cd--hero { gap: 8px; }
+  .cd--hero .cd__lbl { padding-bottom: 7px; }
+  .cd--hero .cd__unit { gap: 6px; }
+}

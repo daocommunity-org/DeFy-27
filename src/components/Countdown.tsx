@@ -12,7 +12,7 @@ function split(ms: number) {
 /** Counts to the next thing that matters: registrations closing, then
  *  hacking starting, then hacking ending. Renders "--" until mounted so a
  *  prerender never ships a stale number. `compact` is the one-line variant. */
-export function Countdown({ compact = false }: { compact?: boolean }) {
+export function Countdown({ compact = false, variant }: { compact?: boolean; variant?: 'hero' }) {
   const now = useNow(1000)
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
@@ -50,10 +50,11 @@ export function Countdown({ compact = false }: { compact?: boolean }) {
       </p>
     )
   return (
-    <div className="cd" role="timer" aria-label={aria}>
+    <div className={`cd${variant ? ` cd--${variant}` : ''}`} role="timer" aria-label={aria}>
       <p className="cd__lbl">
-        {phase === 'live' && <span className="pulse" aria-hidden="true" />}
+        {(phase === 'live' || variant === 'hero') && <span className="pulse" aria-hidden="true" />}
         {label}
+        {variant === 'hero' && <span className="cd__at">{phase === 'reg' ? `${EVENT.registrationClosesShort} · 23:59 IST` : 'VIT Chennai'}</span>}
       </p>
       <div className="cd__units" aria-hidden="true">
         {units.map((u, i) => (
