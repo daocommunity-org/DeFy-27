@@ -1379,3 +1379,27 @@ html.lenis, html.lenis body { height: auto; }
   .cd--hero .cd__units { display: flex; }
   .cd--hero .cd__sep { display: block; }
 }
+
+/* ═══ HERO LAYOUT (desktop): timer left, small wordmark right ═════════
+   The DeFy'27 wordmark sits small in the top-right corner and the big
+   timer runs the full width under it, left-aligned. Below: tagline left, Register under the wordmark.
+   The inner block fills the first screen, so the facts and backers strip
+   sit just below the fold. */
+@media (min-width: 761px) {
+  .hero--timer { --defy-h: clamp(34px, 3.2vw, 52px); }
+  .hero--timer .hero__in,
+  .hero--center.hero--timer .hero__in {
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'side' 'cd' 'row' 'news';
+    align-content: center; text-align: left;
+    min-height: min(100svh, 960px); padding-top: calc(var(--nav-h) + 24px); padding-bottom: 40px;
+  }
+  .hero--timer .hero__mark,
+  .hero--center.hero--timer .hero__mark { grid-area: side; align-self: start; justify-self: end; margin: 0; }
+  .hero--timer .hero__cd { grid-area: cd; width: 100%; margin: 0; }
+  .hero--timer .cd--hero { --cd: min(9.1cqw, 14svh); justify-items: start; }
+  .hero--timer .cd--hero .cd__units { justify-content: flex-start; }
+  .hero--timer .cd--hero .cd__unit { justify-items: start; }
+  .hero--timer .cd--hero .cd__num:first-child { text-align: left; }
+  .hero--timer .hero__cd + .hero__row { grid-area: row; width: 100%; margin: clamp(32px, 5vh, 60px) 0 0; padding-top: clamp(20px, 3vh, 30px); border-top: 1px solid var(--line-2); }
+  .hero--timer .hnews { grid-area: news; justify-self: start; justify-content: flex-start; width: auto; margin-inline: 0; text-align: left; }
+}

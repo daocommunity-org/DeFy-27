@@ -27,7 +27,6 @@ const FACTS = [
 ]
 
 function Hero() {
-  const reg = LINKS.register
   return (
     <section className="hero hero--center hero--timer" id="home">
       <div className="hero__art" aria-hidden="true">
@@ -37,11 +36,6 @@ function Hero() {
       </div>
 
       <div className="wrap hero__in">
-        <a className="hbadge" href={reg ?? '/#register'} {...(reg ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-          <span className="hbadge__dot" aria-hidden="true" />
-          <span className="hbadge__k">Registrations open</span>
-          <span className="hbadge__v">Closes {EVENT.registrationClosesShort}</span>
-        </a>
         <h1 className="hero__mark">
           <DefyWordmark className="hero__defy" title="" />
           <Mark27 className="hero__27" title="" />
