@@ -225,7 +225,7 @@ const PERKS = [
  *  plus Crouton's per-team credits, 3 tracks × ($2,000 + $1,000 + $300) = $9,900.
  *  Total $23,064. */
 const PRIZE_LINES = [
-  { k: 'Cash', v: '₹50,000 across the winners and runners-up of the three tracks.' },
+  { k: 'Cash', v: 'Cash prizes for the winners and runners-up of the three tracks.' },
   { k: 'Crouton', v: 'Top 3 teams in every track: $2,000, $1,000 and $300 in Crouton Digital infrastructure credits ($9,900 in all).' },
   { k: 'ElevenLabs', v: 'Overall winning team: 3 months of Pro per member ($297 each). Best project built with ElevenLabs: 3 months of Scale per member ($897 each).' },
   { k: 'Adaption', v: 'Adaption track winner: $1,000 in credits and 3 months of Builder access per member, plus Adaption swag.' },
