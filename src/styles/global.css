@@ -1348,58 +1348,59 @@ html.lenis, html.lenis body { height: auto; }
 .hnews:hover u { color: #ffd33d; border-color: #ffd33d; }
 @media (max-width: 760px) { .hnews { margin-top: 12px; font-size: 0.72rem; text-align: left; align-items: flex-start; } .hnews__mark { margin-top: 2px; } }
 
-/* ═══ HERO: the countdown is the centrepiece ═══════════════════════
-   Wordmark as a small masthead, one big plain timer under it, tagline and
-   CTA below. Timer size comes from its own width (container units), capped
-   by screen height so the hero still fits in one view. */
-.hero--timer { --defy-h: clamp(40px, 4.4vw, 70px); --stage: min(1100px, 100%); }
-.hero--timer .hero__in { padding-top: calc(var(--nav-h) + clamp(18px, 3vh, 40px)); padding-bottom: clamp(18px, 3vh, 36px); }
-.hero--timer .hero__mark { margin-top: clamp(18px, 2.6vh, 30px); }
-.hero__cd { width: var(--stage); max-width: 100%; margin: clamp(26px, 4.4vh, 52px) auto 0; container-type: inline-size; }
-.cd--hero { --cd: min(9.2cqw, 11svh); }
-.hero__cd + .hero__row { width: var(--stage); margin-top: clamp(26px, 4.4vh, 52px); }
-.hero--timer .hero__row .hero__title { max-width: 40ch; }
-@media (min-width: 761px) and (max-height: 880px) {
-  .hero--timer { --defy-h: clamp(36px, min(4.4vw, 6.6svh), 70px); }
-  .cd--hero { --cd: min(9.2cqw, 10svh); }
-  .hero--timer .hero__in { padding-top: calc(var(--nav-h) + 10px); padding-bottom: 14px; }
-  .hero--timer .hero__mark { margin-top: 12px; }
-  .hero__cd { margin-top: 20px; }
-  .hero__cd + .hero__row { margin-top: 22px; }
+/* ═══ HERO: countdown first ══════════════════════════════════════════
+   Three bands on one grid, left-aligned:
+   1. masthead: small wordmark left, date + venue right, hairline under
+   2. the countdown, full width, the only big thing on the screen
+   3. base: tagline + newsletter left, Register + sponsor link right
+   The block fills the first screen; facts and backers start below it.
+   The glyph field is pushed into the bottom-right corner so it never sits
+   under the digits. */
+.hero--count .hero__art { -webkit-mask-image: radial-gradient(70% 80% at 100% 100%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 75%); mask-image: radial-gradient(70% 80% at 100% 100%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 75%); opacity: 0.7; }
+.hero--count .hero__in { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(28px, 5vh, 64px); min-height: min(100svh, 960px); padding-top: calc(var(--nav-h) + clamp(20px, 4vh, 48px)); padding-bottom: clamp(28px, 5vh, 56px); }
+
+/* date + venue sit beside the wordmark, so the right edge stays clear for the MLH season banner */
+.hero__mast { display: flex; align-items: flex-end; justify-content: flex-start; gap: 18px clamp(24px, 3vw, 44px); padding-bottom: clamp(14px, 2vh, 20px); border-bottom: 1px solid var(--line-2); }
+.hero--count .hero__mark { display: flex; align-items: flex-start; gap: 6px; margin: 0; }
+.hero--count .hero__defy { height: clamp(30px, 3vw, 46px); width: auto; }
+.hero--count .hero__27 { height: clamp(12px, 1.15vw, 18px); width: auto; }
+.hero__when { display: flex; gap: 0; margin: 0; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-bottom: 2px; }
+.hero__when span + span::before { content: '/'; margin: 0 12px; color: var(--lime); }
+
+.hero__count { container-type: inline-size; }
+.cd--hero { --cd: min(9.15cqw, 17svh); justify-items: stretch; gap: clamp(12px, 2vh, 20px); }
+.cd--hero .cd__lbl { display: flex; justify-content: space-between; gap: 16px; color: var(--lime); }
+.cd__at { color: var(--muted); }
+.cd--hero .cd__units { justify-content: flex-start; }
+.cd--hero .cd__unit { justify-items: start; }
+.cd--hero .cd__num:first-child { text-align: left; }
+
+.hero__base { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px 48px; padding-top: clamp(18px, 2.6vh, 26px); border-top: 1px solid var(--line-2); }
+.hero__say { display: grid; gap: 14px; justify-items: start; }
+.hero--count .hero__title { margin: 0; max-width: 34ch; font-family: var(--f-body); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.45; color: var(--ink); text-wrap: balance; }
+.hero--count .hnews { margin: 0; justify-content: flex-start; text-align: left; }
+.hero--count .hero__cta { margin: 0; flex-wrap: nowrap; gap: 28px; }
+
+@media (min-width: 761px) and (max-height: 760px) {
+  .hero--count .hero__in { gap: 20px; padding-top: calc(var(--nav-h) + 14px); padding-bottom: 20px; }
 }
 @media (max-width: 760px) {
-  .hero--timer { --defy-h: clamp(30px, 9vw, 42px); }
-  .hero--timer .hero__in { padding-top: calc(var(--nav-h) + 14px); padding-bottom: 14px; }
-  .hero--timer .hero__mark { margin-top: 14px; width: var(--lock-w); }
-  /* the timer label says the same thing, and the badge ran under the MLH banner */
-  .hero--timer .hbadge { display: none; }
-  .hero__cd { width: 100%; margin-top: 22px; }
-  .hero__cd + .hero__row { width: 100%; margin-top: 22px; }
-  .cd--hero { --cd: min(8.2cqw, 6svh); }
-  .cd--hero .cd__units { display: flex; }
-  .cd--hero .cd__sep { display: block; }
-}
-
-/* ═══ HERO LAYOUT (desktop): timer left, small wordmark right ═════════
-   The DeFy'27 wordmark sits small in the top-right corner and the big
-   timer runs the full width under it, left-aligned. Below: tagline left, Register under the wordmark.
-   The inner block fills the first screen, so the facts and backers strip
-   sit just below the fold. */
-@media (min-width: 761px) {
-  .hero--timer { --defy-h: clamp(34px, 3.2vw, 52px); }
-  .hero--timer .hero__in,
-  .hero--center.hero--timer .hero__in {
-    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'side' 'cd' 'row' 'news';
-    align-content: center; text-align: left;
-    min-height: min(100svh, 960px); padding-top: calc(var(--nav-h) + 24px); padding-bottom: 40px;
-  }
-  .hero--timer .hero__mark,
-  .hero--center.hero--timer .hero__mark { grid-area: side; align-self: start; justify-self: end; margin: 0; }
-  .hero--timer .hero__cd { grid-area: cd; width: 100%; margin: 0; }
-  .hero--timer .cd--hero { --cd: min(9.1cqw, 14svh); justify-items: start; }
-  .hero--timer .cd--hero .cd__units { justify-content: flex-start; }
-  .hero--timer .cd--hero .cd__unit { justify-items: start; }
-  .hero--timer .cd--hero .cd__num:first-child { text-align: left; }
-  .hero--timer .hero__cd + .hero__row { grid-area: row; width: 100%; margin: clamp(32px, 5vh, 60px) 0 0; padding-top: clamp(20px, 3vh, 30px); border-top: 1px solid var(--line-2); }
-  .hero--timer .hnews { grid-area: news; justify-self: start; justify-content: flex-start; width: auto; margin-inline: 0; text-align: left; }
+  .hero--count .hero__art { opacity: 0.55; }
+  .hero--count .hero__in { gap: 26px; justify-content: space-between; padding-top: calc(var(--nav-h) + 18px); padding-bottom: 28px; min-height: 100svh; }
+  .hero__mast { align-items: center; padding-bottom: 12px; }
+  .hero--count .hero__defy { height: 26px; }
+  .hero--count .hero__27 { height: 11px; }
+  /* the MLH banner covers the right side; the date is in the facts just below */
+  .hero__when { display: none; }
+  .cd__at { display: none; }
+  /* phones: two rows of two, no colons, so the digits stay big */
+  .cd--hero { --cd: min(19cqw, 9.6svh); gap: 14px; }
+  .cd--hero .cd__lbl { font-size: 0.6rem; letter-spacing: 0.14em; }
+  .cd--hero .cd__units { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+  .cd--hero .cd__sep { display: none; }
+  .hero__base { grid-template-columns: 1fr; gap: 20px; }
+  .hero--count .hero__title { font-size: 1.05rem; }
+  .hero--count .hero__cta { flex-direction: column; align-items: stretch; gap: 14px; }
+  .hero--count .hero__cta .btn { width: 100%; }
+  .hero--count .hero__link { align-self: center; }
 }

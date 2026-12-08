@@ -54,6 +54,7 @@ export function Countdown({ compact = false, variant }: { compact?: boolean; var
       <p className="cd__lbl">
         {phase === 'live' && <span className="pulse" aria-hidden="true" />}
         {label}
+        {variant === 'hero' && phase === 'reg' && <span className="cd__at">{EVENT.submissionsCloseLabel}</span>}
       </p>
       <div className="cd__units" aria-hidden="true">
         {units.map((u, i) => (
