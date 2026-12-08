@@ -57,12 +57,19 @@ export function Countdown({ compact = false }: { compact?: boolean }) {
       </p>
       <div className="cd__units" aria-hidden="true">
         {units.map((u, i) => (
-          <div className="cd__unit" key={u.k}>
-            <span className="cd__num" key={mounted ? u.v : 'x'}>
-              {mounted ? u.v : '--'}
-            </span>
-            <span className="cd__k">{u.k}</span>
-            {i < 3 && <span className="cd__sep">:</span>}
+          <div className="cd__group" key={u.k}>
+            <div className={`cd__unit cd__unit--${u.s}`}>
+              <span className="cd__cell chamfer">
+                {/* one span per digit so only the digit that changed re-animates */}
+                {(mounted ? u.v : '--'.padStart(u.v.length, '-')).split('').map((ch, j) => (
+                  <span className="cd__num" key={`${j}-${ch}`}>
+                    {ch}
+                  </span>
+                ))}
+              </span>
+              <span className="cd__k">{u.k}</span>
+            </div>
+            {i < 3 && <span className="cd__sep" />}
           </div>
         ))}
       </div>
