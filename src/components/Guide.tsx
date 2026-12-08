@@ -49,16 +49,6 @@ export function Guide() {
           <p className="guide__next">
             The top {EVENT.perTrack} teams in each track ({EVENT.shortlisted} in all) are notified, confirm by RSVP, and build the idea they submitted over 24 hours at {EVENT.city} on {EVENT.dates}.
           </p>
-          <p className="guide__next">
-            Building with voice AI? Read the{' '}
-            <a href={LINKS.elevenlabsGuide} target="_blank" rel="noopener noreferrer">ElevenLabs hacker guide</a>
-            : it links the docs you need to start hacking with ElevenLabs.
-          </p>
-          <p className="guide__next">
-            New to Adaption? Watch the{' '}
-            <a href={LINKS.adaptionWalkthrough} target="_blank" rel="noopener noreferrer">product walkthrough</a> and follow the{' '}
-            <a href={LINKS.adaptionGuide} target="_blank" rel="noopener noreferrer">AutoScientist guide</a> to train your first model.
-          </p>
           <RegisterButton />
         </div>
 
