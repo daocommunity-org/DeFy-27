@@ -239,8 +239,9 @@ function Prizes() {
       <div className="prizes">
         <div className="pool chamfer" data-reveal>
           <span className="pool__k">Prize pool</span>
-          <span className="pool__v">₹50,000</span>
-          <span className="pool__plus">+ $23,000 in sponsor credits</span>
+          {/* ₹50,000 cash + $23,064 in credits ≈ ₹21.9 lakh at ₹92.8/$ (8 Dec 2026); shown as 20 lakh+ to stay true if the rate moves. */}
+          <span className="pool__v">₹20 Lakh+</span>
+          <span className="pool__plus">in cash and sponsor credits</span>
           <span className="pool__s">Cash for a winner and a runner-up in each track, Crouton credits for the top 3 in each track, plus ElevenLabs and Adaption prizes for every member of the winning teams.</span>
           <ul className="pool__list">
             {PRIZE_LINES.map((p) => (
