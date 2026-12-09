@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CONTACT, LINKS, SOCIALS } from '../config/links'
 import { EVENT } from '../data/event'
-import { POWERED_BY } from '../data/sponsors'
 import { useNow } from '../lib/hooks'
 import { Link, useRouter } from '../lib/router'
 import { Icon, SocialIcon } from './Icon'
@@ -223,12 +222,6 @@ export function Footer() {
         </div>
 
         <div className="foot__mid">
-          <div className="foot__powered">
-            <span className="foot__h">Powered by</span>
-            {POWERED_BY.map((p) => (
-              <img key={p.name} src={p.logo} alt={p.name} loading="lazy" />
-            ))}
-          </div>
           <div className="socials">
             {SOCIALS.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
