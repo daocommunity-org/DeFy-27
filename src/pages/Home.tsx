@@ -26,8 +26,11 @@ const FACTS = [
   { k: 'Entry', g: '+', v: 'Free', hl: true },
 ]
 
-/* partners grouped by role, in list order (the hero's bottom band) */
-const PARTNER_GROUPS = CURRENT_SPONSORS.reduce<{ role: string; list: CurrentSponsor[] }[]>((acc, s) => {
+/* partners grouped by role, in list order (the hero's bottom band).
+   The strategic partners sit apart, bigger, at the band's left. */
+const LEAD_ROLE = 'Strategic Partner'
+const LEAD = CURRENT_SPONSORS.filter((s) => s.role === LEAD_ROLE)
+const PARTNER_GROUPS = CURRENT_SPONSORS.filter((s) => s.role !== LEAD_ROLE).reduce<{ role: string; list: CurrentSponsor[] }[]>((acc, s) => {
   const g = acc.find((x) => x.role === s.role)
   if (g) g.list.push(s)
   else acc.push({ role: s.role, list: [s] })
@@ -86,20 +89,32 @@ function Hero() {
       </div>
 
       <div className="hx__band">
-        <ul className="wrap hx__groups">
-          {PARTNER_GROUPS.map((g) => (
-            <li key={g.role} className={`hx__group${g.list.length > 1 ? ' hx__group--pair' : ''}`}>
-              <span className="hx__role">{g.role.replace(/ Partner$/, '')}</span>
-              <span className="hx__logos">
-                {g.list.map((b) => (
-                  <a key={b.name} href={b.href} target="_blank" rel="noopener noreferrer" title={`${b.name}, ${b.role}`} className={`hx__logo hx__logo--w${b.weight}`}>
-                    <img src={b.logo} alt={b.name} className={`hx__img hx__img--${b.name.toLowerCase().replace(/\W+/g, '')}`} />
-                  </a>
-                ))}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className="wrap hx__band-in">
+          <div className="hx__lead">
+            <span className="hx__role">{LEAD_ROLE}s</span>
+            <span className="hx__logos">
+              {LEAD.map((b) => (
+                <a key={b.name} href={b.href} target="_blank" rel="noopener noreferrer" title={`${b.name}, ${b.role}`} className="hx__logo hx__logo--lead">
+                  <img src={b.logo} alt={b.name} className={`hx__img hx__img--lead hx__img--${b.name.toLowerCase().replace(/\W+/g, '')}`} />
+                </a>
+              ))}
+            </span>
+          </div>
+          <ul className="hx__groups">
+            {PARTNER_GROUPS.map((g) => (
+              <li key={g.role} className={`hx__group${g.list.length > 1 ? ' hx__group--pair' : ''}`}>
+                <span className="hx__role">{g.role.replace(/ Partner$/, '')}</span>
+                <span className="hx__logos">
+                  {g.list.map((b) => (
+                    <a key={b.name} href={b.href} target="_blank" rel="noopener noreferrer" title={`${b.name}, ${b.role}`} className={`hx__logo hx__logo--w${b.weight}`}>
+                      <img src={b.logo} alt={b.name} className={`hx__img hx__img--${b.name.toLowerCase().replace(/\W+/g, '')}`} />
+                    </a>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

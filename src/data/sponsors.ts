@@ -53,8 +53,8 @@ export const ORGANIZERS = {
 /** `weight` sets how big the logo is drawn (3 = biggest): match it to the deal size. */
 export type CurrentSponsor = Brand & { tier: 'title' | 'sponsor' | 'partner' | 'platform' | 'community' | 'media'; role: string; weight: 1 | 2 | 3 }
 export const CURRENT_SPONSORS: CurrentSponsor[] = [
-  { name: 'PurpleRain', logo: L('current/purplerain.png'), href: 'https://purplerain.tech', tier: 'sponsor', role: 'Lead Partner', weight: 3, mono: true },
-  { name: 'BharatLiquid', logo: L('current/bharatliquid.svg'), href: 'https://bharatliquid.xyz', tier: 'sponsor', role: 'Lead Partner', weight: 3, mono: true },
+  { name: 'PurpleRain', logo: L('current/purplerain.png'), href: 'https://purplerain.tech', tier: 'sponsor', role: 'Strategic Partner', weight: 3, mono: true },
+  { name: 'BharatLiquid', logo: L('current/bharatliquid.svg'), href: 'https://bharatliquid.xyz', tier: 'sponsor', role: 'Strategic Partner', weight: 3, mono: true },
   { name: 'Crouton Digital', logo: L('current/crouton.png'), href: 'https://crouton.digital', tier: 'sponsor', role: 'Infrastructure Partner', weight: 3, mono: true },
   { name: 'ElevenLabs', logo: L('current/elevenlabs.svg'), href: 'https://elevenlabs.io', tier: 'sponsor', role: 'Developer Tools Partner', weight: 3, mono: true },
   { name: 'Adaption', logo: L('current/adaption.svg'), href: 'https://adaptionlabs.ai', tier: 'partner', role: 'AI Fine-tuning Partner', weight: 2, mono: true },
