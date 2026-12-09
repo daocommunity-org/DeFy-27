@@ -26,39 +26,58 @@ const FACTS = [
   { k: 'Entry', g: '+', v: 'Free', hl: true },
 ]
 
+/* partners grouped by role, in list order (the hero's bottom band) */
+const PARTNER_GROUPS = CURRENT_SPONSORS.reduce<{ role: string; list: CurrentSponsor[] }[]>((acc, s) => {
+  const g = acc.find((x) => x.role === s.role)
+  if (g) g.list.push(s)
+  else acc.push({ role: s.role, list: [s] })
+  return acc
+}, [])
+
 function Hero() {
   const reg = LINKS.register
   return (
-    <section className="hero hero--center" id="home">
-      <div className="hero__art" aria-hidden="true">
-        <div className="hero__field" data-speed="-0.1">
+    <section className="hx" id="home">
+      <div className="hx__art" aria-hidden="true">
+        <div className="hx__field" data-speed="-0.1">
           <GlyphField cell={26} solids={false} />
         </div>
       </div>
 
-      <div className="wrap hero__in">
-        <a className="hbadge" href={reg ?? '/#register'} {...(reg ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-          <span className="hbadge__dot" aria-hidden="true" />
-          <span className="hbadge__k">Registrations open</span>
-          <span className="hbadge__v">Closes {EVENT.registrationClosesShort}</span>
+      <div className="wrap hx__top">
+        <a className="hx__status" href={reg ?? '/#register'} {...(reg ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+          <span className="hx__dot" aria-hidden="true" />
+          Registrations open <i>·</i> <b>closes {EVENT.registrationClosesShort}</b>
         </a>
-        <h1 className="hero__mark">
-          <DefyWordmark className="hero__defy" title="" />
-          <Mark27 className="hero__27" title="" />
+        <ul className="hx__facts">
+          {FACTS.map((f) => (
+            <li key={f.k} className={f.hl ? 'is-hl' : undefined}>
+              <span aria-hidden="true">{f.g}</span>
+              {f.v}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="wrap hx__main">
+        <p className="hx__eyebrow">24-hour Web3 &amp; blockchain hackathon · {EVENT.edition}</p>
+        <h1 className="hx__mark">
+          <DefyWordmark className="hx__defy" title="" />
+          <Mark27 className="hx__27" title="" />
           <span className="sr">DeFy&rsquo;27: 24-hour Web3 and blockchain hackathon at VIT Chennai</span>
         </h1>
-        <div className="hero__row">
-          <p className="hero__title">
+        <div className="hx__row">
+          <p className="hx__title">
             24 hours to build the next block of Web3, <span className="lime">and the business that runs on it.</span>
           </p>
-          <div className="hero__cta">
+          <div className="hx__cta">
             <RegisterButton size="lg" />
             <Link to="/sponsor" className="hero__link">
               Sponsor DeFy&rsquo;27 <Icon name="arrow" />
             </Link>
           </div>
         </div>
-        <a className="hnews" href={LINKS.newsletter} target="_blank" rel="noopener noreferrer">
+        <a className="hnews hx__news" href={LINKS.newsletter} target="_blank" rel="noopener noreferrer">
           <img className="hnews__mark" src="/logos/current/heapheaphurray-mark.png" alt="" width="16" height="16" />
           <span>
             Newsletter partner <b>Heap Heap Hurray</b>: the tech actually worth knowing. <u>Subscribe free</u>
@@ -66,33 +85,21 @@ function Hero() {
         </a>
       </div>
 
-      <div className="hero__foot">
-        <dl className="wrap hfacts">
-          {FACTS.map((f) => (
-            <div key={f.k} className={`hfact${f.hl ? ' hfact--hl' : ''}`}>
-              <dt>
-                <span aria-hidden="true">{f.g}</span>
-                {f.k}
-              </dt>
-              <dd>{f.v}</dd>
-            </div>
+      <div className="hx__band">
+        <ul className="wrap hx__groups">
+          {PARTNER_GROUPS.map((g) => (
+            <li key={g.role} className={`hx__group${g.list.length > 1 ? ' hx__group--pair' : ''}`}>
+              <span className="hx__role">{g.role.replace(/ Partner$/, '')}</span>
+              <span className="hx__logos">
+                {g.list.map((b) => (
+                  <a key={b.name} href={b.href} target="_blank" rel="noopener noreferrer" title={`${b.name}, ${b.role}`} className={`hx__logo hx__logo--w${b.weight}`}>
+                    <img src={b.logo} alt={b.name} className={`hx__img hx__img--${b.name.toLowerCase().replace(/\W+/g, '')}`} />
+                  </a>
+                ))}
+              </span>
+            </li>
           ))}
-        </dl>
-      </div>
-
-      <div className="hero__strip">
-        <div className="wrap hero__strip-in">
-          <span className="hero__strip-k">Backed by</span>
-          <ul>
-            {CURRENT_SPONSORS.map((b) => (
-              <li key={b.name} className={`hlogo hlogo--w${b.weight}`}>
-                <a href={b.href} target="_blank" rel="noopener noreferrer" title={b.name}>
-                  <img src={b.logo} alt={b.name} className={`hlogo__img hlogo__img--${b.name.toLowerCase().replace(/\W+/g, '')}`} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        </ul>
       </div>
     </section>
   )
@@ -413,6 +420,7 @@ function People() {
 function Partner({ s, size }: { s: CurrentSponsor; size: 'lg' | 'md' }) {
   return (
     <a className={`partner partner--${size} chamfer`} href={s.href} target="_blank" rel="noopener noreferrer">
+      <span className="partner__role">{s.role}</span>
       <span className="partner__logo">
         <img src={s.logo} alt={s.name} loading="lazy" />
       </span>
@@ -446,8 +454,8 @@ function Newsletter() {
 }
 
 function Sponsors() {
-  const main = CURRENT_SPONSORS.filter((s) => s.tier === 'title' || s.tier === 'sponsor')
-  const rest = CURRENT_SPONSORS.filter((s) => s.tier === 'platform' || s.tier === 'community' || s.tier === 'media')
+  const main = CURRENT_SPONSORS.filter((s) => s.weight === 3)
+  const rest = CURRENT_SPONSORS.filter((s) => s.weight < 3)
   return (
     <Frame id="sponsors">
       <SectionHead n="09" eyebrow="Sponsors & partners" title="Powering DeFy’27" />

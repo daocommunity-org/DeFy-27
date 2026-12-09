@@ -51,14 +51,15 @@ export const ORGANIZERS = {
  *  Order = display order (hero strip and sponsors section). Unstop is the
  *  registration platform, not a sponsor, so it isn't listed here. */
 /** `weight` sets how big the logo is drawn (3 = biggest): match it to the deal size. */
-export type CurrentSponsor = Brand & { tier: 'title' | 'sponsor' | 'platform' | 'community' | 'media'; role: string; weight: 1 | 2 | 3 }
+export type CurrentSponsor = Brand & { tier: 'title' | 'sponsor' | 'partner' | 'platform' | 'community' | 'media'; role: string; weight: 1 | 2 | 3 }
 export const CURRENT_SPONSORS: CurrentSponsor[] = [
-  { name: 'ElevenLabs', logo: L('current/elevenlabs.svg'), href: 'https://elevenlabs.io', tier: 'sponsor', role: 'Sponsor', weight: 3, mono: true },
-  { name: 'CodeCrafters', logo: L('current/codecrafters.svg'), href: 'https://codecrafters.io', tier: 'sponsor', role: 'Sponsor', weight: 3, mono: true },
-  { name: 'PurpleRain', logo: L('current/purplerain.png'), href: 'https://purplerain.tech', tier: 'sponsor', role: 'Sponsor', weight: 3, mono: true },
-  { name: 'Adaption', logo: L('current/adaption.svg'), href: 'https://adaptionlabs.ai', tier: 'sponsor', role: 'Adaption track sponsor', weight: 3, mono: true },
-  { name: 'Crouton Digital', logo: L('current/crouton.png'), href: 'https://crouton.digital', tier: 'sponsor', role: 'Infrastructure sponsor', weight: 3, mono: true },
-  { name: 'Heap Heap Hurray', logo: L('current/heapheaphurray.png'), href: 'https://dub.sh/i7rsRPz', tier: 'media', role: 'Official Newsletter Partner', weight: 2 },
-  { name: 'MLH', logo: L('current/mlh.svg'), href: 'https://mlh.io', tier: 'community', role: 'Community partner', weight: 2, mono: true },
+  { name: 'PurpleRain', logo: L('current/purplerain.png'), href: 'https://purplerain.tech', tier: 'sponsor', role: 'Lead Partner', weight: 3, mono: true },
+  { name: 'BharatLiquid', logo: L('current/bharatliquid.svg'), href: 'https://bharatliquid.xyz', tier: 'sponsor', role: 'Lead Partner', weight: 3, mono: true },
+  { name: 'Crouton Digital', logo: L('current/crouton.png'), href: 'https://crouton.digital', tier: 'sponsor', role: 'Infrastructure Partner', weight: 3, mono: true },
+  { name: 'ElevenLabs', logo: L('current/elevenlabs.svg'), href: 'https://elevenlabs.io', tier: 'sponsor', role: 'Developer Tools Partner', weight: 3, mono: true },
+  { name: 'Adaption', logo: L('current/adaption.svg'), href: 'https://adaptionlabs.ai', tier: 'partner', role: 'AI Fine-tuning Partner', weight: 2, mono: true },
+  { name: 'CodeCrafters', logo: L('current/codecrafters.svg'), href: 'https://codecrafters.io', tier: 'partner', role: 'Developer Tools Partner', weight: 2, mono: true },
+  { name: 'MLH', logo: L('current/mlh.svg'), href: 'https://mlh.io', tier: 'community', role: 'Community Partner', weight: 2, mono: true },
+  { name: 'Heap Heap Hurray', logo: L('current/heapheaphurray.png'), href: 'https://dub.sh/i7rsRPz', tier: 'media', role: 'Newsletter Partner', weight: 2 },
 ]
 
