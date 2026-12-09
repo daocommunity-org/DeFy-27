@@ -7,7 +7,7 @@ export const EVENT = {
   tagline: 'Defy the ordinary',
   dates: '9–10 January 2027',
   datesShort: '9–10 Jan 2027',
-  venue: 'Kasturba, VIT Chennai',
+  venue: 'Kasturba Auditorium, VIT Chennai',
   city: 'VIT Chennai',
   format: '24-hour Web3 hackathon',
   /** Selection: Round 1 shortlists `perTrack` teams in each of the 3 tracks
@@ -137,7 +137,7 @@ export const FAQS = [
   { q: 'Who can take part?', a: 'Undergraduate and postgraduate students, including engineering, management, arts, commerce, sciences, law and medical.' },
   { q: 'How big can my team be?', a: 'Teams of 4 to 6. Mix developers, designers and someone who can pitch the business: judges score both.' },
   { q: 'Is there an entry fee?', a: 'No. Registering and competing are both free.' },
-  { q: 'When and where is DeFy’27?', a: `Round 1 is online until ${EVENT.submissionsCloseLabel}. Round 2 runs 9–10 January 2027 at Kasturba, VIT Chennai. Dates are tentative: any change will be announced on Unstop.` },
+  { q: 'When and where is DeFy’27?', a: `Round 1 is online until ${EVENT.submissionsCloseLabel}. Round 2 runs 9–10 January 2027 at Kasturba Auditorium, VIT Chennai. Dates are tentative: any change will be announced on Unstop.` },
   { q: 'What do the top 10 teams pitch?', a: 'Both the working prototype and the business behind it, in an investor-style pitch to the judges. The judges then pick a winner and a runner-up in each track.' },
   { q: 'Can I use AI tools?', a: 'Yes. You may use generative AI and LLM tools, such as ChatGPT, Claude or GitHub Copilot, to build your project.' },
   { q: 'Will I be photographed?', a: 'Yes. DeFy’27 and Major League Hacking (MLH) take photos and videos at the venue and may publish them on their websites and social media. By attending, you agree to this.' },
