@@ -218,10 +218,10 @@ function Tracks() {
       </div>
       <p className="swipe" aria-hidden="true">Swipe through the tracks</p>
       <a className="xtrack chamfer" href={LINKS.adaptionReferral} target="_blank" rel="noopener noreferrer" data-reveal>
-        <span className="xtrack__k">Sponsor track · open to every track</span>
+        <span className="xtrack__k">Bounty · open to every track</span>
         <img className="xtrack__logo" src="/logos/current/adaption.svg" alt="Adaption" loading="lazy" />
         <span className="xtrack__body">
-          <strong>Adaption track.</strong> Train your own AI model on Adaption and build it into your project. The best build on Adaption wins $1,000 in credits and 3 months of Builder access for each member, plus swag.
+          <strong>Adaption bounty.</strong> Train your own AI model on Adaption and build it into your project. The best build on Adaption wins $1,000 in credits and 3 months of Builder access for each member, plus swag.
         </span>
         <span className="xtrack__go">
           Get 1,250 free credits <Icon name="arrow" />
@@ -260,7 +260,7 @@ const PRIZE_LINES = [
   { k: 'Cash', v: 'Cash prizes for the winners and runners-up of the three tracks.' },
   { k: 'Crouton', v: 'Top 3 teams in every track: $2,000, $1,000 and $300 in Crouton Digital infrastructure credits ($9,900 in all).' },
   { k: 'ElevenLabs', v: 'Overall winning team: 3 months of Pro per member ($297 each). Best project built with ElevenLabs: 3 months of Scale per member ($897 each).' },
-  { k: 'Adaption', v: 'Adaption track winner: $1,000 in credits and 3 months of Builder access per member, plus Adaption swag.' },
+  { k: 'Adaption', v: 'Adaption bounty winner: $1,000 in credits and 3 months of Builder access per member, plus Adaption swag.' },
   { k: 'Everyone', v: '1 month of ElevenLabs Creator free, and 1,250 Adaption credits when you sign up through our link.' },
 ]
 

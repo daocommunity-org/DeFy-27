@@ -90,7 +90,7 @@ export const PILLARS = [
 /** `sponsor` puts a "Track sponsor" logo on the card. */
 export type Track = { id: string; title: string; icon: 'coins' | 'globe' | 'spark'; body: string; sponsor?: { name: string; logo: string; href: string } }
 export const TRACKS: readonly Track[] = [
-  { id: 'defi', title: 'DeFi', icon: 'coins', body: 'Lending, liquidity, derivatives, payments. Rewire how value moves on-chain.' },
+  { id: 'defi', title: 'DeFi', icon: 'coins', body: 'Lending, liquidity, derivatives, payments. Rewire how value moves on-chain.', sponsor: { name: 'BharatLiquid', logo: '/logos/current/bharatliquid.svg', href: 'https://www.bharatliquid.xyz/?ref=A660FF4AD5' } },
   { id: 'public-goods', title: 'Public Goods', icon: 'globe', body: 'Infrastructure, identity, governance and access. The things everything else stands on.' },
   { id: 'open', title: 'Open Innovation', icon: 'spark', body: "No category and no ceiling. If it's on-chain and audacious, it belongs here.", sponsor: { name: 'Unity', logo: '/logos/current/unity.svg', href: 'https://unity.com' } },
 ]

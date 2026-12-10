@@ -48,7 +48,7 @@ export function Guide() {
               <a href={LINKS.adaptionReferral} target="_blank" rel="noopener noreferrer">
                 our DeFy&rsquo;27 link
               </a>
-              . You get 1,250 free credits to train your own AI model, and you need the account for the Adaption track.
+              . You get 1,250 free credits to train your own AI model, and you need the account for the Adaption bounty.
             </li>
           </ol>
 
