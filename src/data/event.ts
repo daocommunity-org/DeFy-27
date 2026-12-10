@@ -92,7 +92,7 @@ export type Track = { id: string; title: string; icon: 'coins' | 'globe' | 'spar
 export const TRACKS: readonly Track[] = [
   { id: 'defi', title: 'DeFi', icon: 'coins', body: 'Lending, liquidity, derivatives, payments. Rewire how value moves on-chain.' },
   { id: 'public-goods', title: 'Public Goods', icon: 'globe', body: 'Infrastructure, identity, governance and access. The things everything else stands on.' },
-  { id: 'open', title: 'Open Innovation', icon: 'spark', body: "No category and no ceiling. If it's on-chain and audacious, it belongs here." },
+  { id: 'open', title: 'Open Innovation', icon: 'spark', body: "No category and no ceiling. If it's on-chain and audacious, it belongs here.", sponsor: { name: 'Unity', logo: '/logos/current/unity.svg', href: 'https://unity.com' } },
 ]
 
 /** What a Round 1 submission must cover, as published on Unstop. `help` is our plain-words hint. */

@@ -103,7 +103,7 @@ function Hero() {
           <ul className="hx__groups">
             {PARTNER_GROUPS.map((g) => (
               <li key={g.role} className={`hx__group${g.list.length > 1 ? ' hx__group--pair' : ''}`}>
-                <span className="hx__role">{g.role.replace(/ Partner$/, '')}</span>
+                <span className="hx__role">{g.role.replace(/ (Partner|Sponsor)$/, '')}</span>
                 <span className="hx__logos">
                   {g.list.map((b) => (
                     <a key={b.name} href={b.href} target="_blank" rel="noopener noreferrer" title={`${b.name}, ${b.role}`} className={`hx__logo hx__logo--w${b.weight}`}>

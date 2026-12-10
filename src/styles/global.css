@@ -1557,3 +1557,8 @@ html.lenis, html.lenis body { height: auto; }
   .hx__band-in .hx__lead .hx__img--lead.hx__img--purplerain { height: 44px !important; }
 }
 @media (min-width: 761px) { .hx { --dh: min(calc((min(100vw, 1280px) - 40px) / 5.95), 23svh); } }
+/* seven role cells now (Unity joined as Open Innovation track sponsor) */
+@media (min-width: 1101px) { .hx__band-in .hx__groups { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+.hx__band-in .hx__group .hx__role { white-space: normal; line-height: 1.5; }
+.hx__band-in .hx__logo .hx__img--unity { height: 24px !important; }
+@media (max-width: 760px) { .hx__band-in .hx__group:last-child { grid-column: 1 / -1; } }
