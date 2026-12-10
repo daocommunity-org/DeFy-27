@@ -148,4 +148,6 @@ export const FAQS = [
 /** Confirmed speakers, judges and mentors. Empty slots on the homepage show
  *  "Revealing soon" until there are four people here. */
 export type Person = { name: string; role: string; kind: 'Guest speaker' | 'Speaker' | 'Judge' | 'Mentor'; org: string; orgLogo?: string; session?: string }
-export const PEOPLE: Person[] = []
+export const PEOPLE: Person[] = [
+  { name: 'BharatLiquid', role: 'Strategic Partner talk at the opening', kind: 'Speaker', org: 'BharatLiquid', orgLogo: '/logos/current/bharatliquid.svg', session: 'Sat 9 Jan · 10:10 AM' },
+]
