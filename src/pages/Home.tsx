@@ -227,6 +227,16 @@ function Tracks() {
           Get 1,250 free credits <Icon name="arrow" />
         </span>
       </a>
+      <a className="xtrack chamfer" href="https://unity.com" target="_blank" rel="noopener noreferrer" data-reveal>
+        <span className="xtrack__k">Bounty · open to every track</span>
+        <img className="xtrack__logo" src="/logos/current/unity.svg" alt="Unity" loading="lazy" />
+        <span className="xtrack__body">
+          <strong>Unity bounty.</strong> Build with Unity in your project. The best use of Unity wins a separate bounty prize, on top of the track prizes.
+        </span>
+        <span className="xtrack__go">
+          Explore Unity <Icon name="arrow" />
+        </span>
+      </a>
     </Frame>
   )
 }

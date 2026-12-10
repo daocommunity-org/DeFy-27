@@ -23,6 +23,13 @@ export function Guide() {
           <ol className="guide__steps">
             <li>Form a team of 4–6 and get every member registered on Unstop.</li>
             <li>
+              <strong>Required:</strong> every member signs up for BharatLiquid, our strategic partner, through{' '}
+              <a href={LINKS.bharatliquidReferral} target="_blank" rel="noopener noreferrer">
+                our DeFy&rsquo;27 link
+              </a>
+              .
+            </li>
+            <li>
               Pick <Link to="/#tracks">one of the three tracks</Link> and a real problem within it.
             </li>
             <li>Work out your Web3 solution and the business behind it.</li>

@@ -13,6 +13,8 @@ export const LINKS = {
   whatsappCommunity: 'https://chat.whatsapp.com/HM7x66noOUj1Ab8qtXXOqP' as string | null,
   /** Heap Heap Hurray signup (their tracking link for our site and socials; signups are counted through it). */
   newsletter: 'https://dub.sh/i7rsRPz',
+  /** BharatLiquid referral link (our strategic partner; sign-ups are tracked through it). Required step for every participant. */
+  bharatliquidReferral: 'https://www.bharatliquid.xyz/?ref=A660FF4AD5',
   /** ElevenLabs hacker guide (their docs links + hacker feedback form). Share with every participant. */
   elevenlabsGuide: 'https://docs.google.com/document/d/1mCh5MtOzBw0aJpurQVUmIVFfPMAHW3MjNemE-LNiMto/edit?usp=sharing',
   /** Adaption referral link (their tracking for our participants). Share with every participant. */
