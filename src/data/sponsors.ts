@@ -55,9 +55,9 @@ export type CurrentSponsor = Brand & { tier: 'title' | 'sponsor' | 'partner' | '
 export const CURRENT_SPONSORS: CurrentSponsor[] = [
   { name: 'PurpleRain', logo: L('current/purplerain.png'), href: 'https://purplerain.tech', tier: 'sponsor', role: 'Strategic Partner', weight: 3, mono: true },
   { name: 'BharatLiquid', logo: L('current/bharatliquid.svg'), href: 'https://bharatliquid.xyz', tier: 'sponsor', role: 'Strategic Partner', weight: 3, mono: true },
+  { name: 'Unity', logo: L('current/unity.svg'), href: 'https://unity.com', tier: 'sponsor', role: 'Strategic Partner', weight: 3, mono: true },
   { name: 'Crouton Digital', logo: L('current/crouton.png'), href: 'https://crouton.digital', tier: 'sponsor', role: 'Infrastructure Partner', weight: 3, mono: true },
   { name: 'ElevenLabs', logo: L('current/elevenlabs.svg'), href: 'https://elevenlabs.io', tier: 'sponsor', role: 'Developer Tools Partner', weight: 3, mono: true },
-  { name: 'Unity', logo: L('current/unity.svg'), href: 'https://unity.com', tier: 'partner', role: 'Open Innovation Track Sponsor', weight: 2, mono: true },
   { name: 'Adaption', logo: L('current/adaption.svg'), href: 'https://adaptionlabs.ai', tier: 'partner', role: 'AI Fine-tuning Partner', weight: 2, mono: true },
   { name: 'CodeCrafters', logo: L('current/codecrafters.svg'), href: 'https://codecrafters.io', tier: 'partner', role: 'Developer Tools Partner', weight: 2, mono: true },
   { name: 'MLH', logo: L('current/mlh.svg'), href: 'https://mlh.io', tier: 'community', role: 'Community Partner', weight: 2, mono: true },

@@ -1562,3 +1562,11 @@ html.lenis, html.lenis body { height: auto; }
 .hx__band-in .hx__group .hx__role { white-space: normal; line-height: 1.5; }
 .hx__band-in .hx__logo .hx__img--unity { height: 24px !important; }
 @media (max-width: 760px) { .hx__band-in .hx__group:last-child { grid-column: 1 / -1; } }
+/* Unity moved into Strategic Partners: back to six role cells */
+@media (min-width: 1101px) { .hx__band-in .hx__groups { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.hx__band-in .hx__lead .hx__img--lead.hx__img--unity { height: clamp(40px, 4.8svh, 54px) !important; }
+@media (max-width: 760px) {
+  .hx__band-in .hx__lead .hx__img--lead.hx__img--unity { height: 30px !important; }
+  .hx__lead .hx__logos { gap: 22px !important; flex-wrap: wrap; }
+  .hx__band-in .hx__group:last-child { grid-column: auto; }
+}
