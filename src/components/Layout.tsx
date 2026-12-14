@@ -48,7 +48,7 @@ function RegBar() {
     <a className={`regbar${d < 7 ? ' regbar--hot' : ''}`} href={href} {...(LINKS.register ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       <span className="regbar__in">
         <span className="live" aria-hidden="true" />
-        <strong>Registrations close {EVENT.registrationClosesShort}</strong>
+        <strong>Deadline extended: registrations close {EVENT.registrationClosesShort}</strong>
         <span className="regbar__cd" role="timer" aria-label={`${d} days ${h} hours left to register`}>
           {left} left
         </span>

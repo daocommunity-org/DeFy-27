@@ -9,7 +9,7 @@ import { useReducedMotion } from '../lib/hooks'
 const GLYPHS = ['◎', '✕', '□', '+']
 
 const items = () => [
-  `Registrations close ${EVENT.registrationClosesShort}`,
+  `Deadline extended to ${EVENT.registrationClosesShort}`,
   'Entry free',
   'Teams of 4–6',
   '24 hours',

@@ -18,13 +18,13 @@ export const EVENT = {
   shortlisted: 30,
   finalists: 10,
   /** Registrations on Unstop close at the end of this day (IST). */
-  registrationCloses: new Date('2026-12-15T23:59:59+05:30').getTime(),
-  registrationClosesLabel: '15 December 2026',
-  registrationClosesShort: '15 Dec',
+  registrationCloses: new Date('2026-12-24T23:59:59+05:30').getTime(),
+  registrationClosesLabel: '24 December 2026',
+  registrationClosesShort: '24 Dec',
   /** Round 1 (idea submission) window, as set on Unstop. */
   submissionsOpen: new Date('2026-11-11T23:59:00+05:30').getTime(),
-  submissionsClose: new Date('2026-12-15T23:59:00+05:30').getTime(),
-  submissionsCloseLabel: '15 December 2026, 11:59 PM IST',
+  submissionsClose: new Date('2026-12-24T23:59:00+05:30').getTime(),
+  submissionsCloseLabel: '24 December 2026, 11:59 PM IST',
   // TODO(ops): confirm the hacking start and end hours.
   start: new Date('2027-01-09T09:00:00+05:30').getTime(),
   end: new Date('2027-01-10T20:00:00+05:30').getTime(),
@@ -49,7 +49,7 @@ export const ROUNDS: Round[] = [
   {
     id: 'r1',
     label: 'Round 1 · Online',
-    when: '11 Nov – 15 Dec',
+    when: '11 Nov – 24 Dec',
     title: 'Idea submission',
     body: `Every registered team answers the Round 1 questions on Unstop. Judges shortlist ${EVENT_PER_TRACK} teams per track, ${EVENT_SHORTLISTED} in all, and invite them to VIT Chennai.`,
     from: EVENT.submissionsOpen,

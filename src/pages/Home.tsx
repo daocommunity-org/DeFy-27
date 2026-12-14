@@ -50,7 +50,7 @@ function Hero() {
       <div className="wrap hx__top">
         <a className="hx__status" href={reg ?? '/#register'} {...(reg ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           <span className="hx__dot" aria-hidden="true" />
-          Registrations open <i>·</i> <b>closes {EVENT.registrationClosesShort}</b>
+          Registrations open <i>·</i> <b>extended to {EVENT.registrationClosesShort}</b>
         </a>
         <ul className="hx__facts">
           {FACTS.map((f) => (
