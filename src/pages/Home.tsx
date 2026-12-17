@@ -375,7 +375,7 @@ function Selection() {
         <strong>Important:</strong> the top {EVENT.finalists} teams are chosen only from the {EVENT.shortlisted} shortlisted teams that come to VIT Chennai and take part in the 24-hour hackathon. If your team isn&rsquo;t shortlisted in Round 1, or doesn&rsquo;t attend the hackathon, it can&rsquo;t reach the finals.
       </p>
       <div className="r1j" id="round1-judges">
-        <p className="r1j__k">Judges for the Round 1 shortlist</p>
+        <p className="r1j__k">Judges for the Round 1 shortlist <span>· sourced by our partner PurpleRain</span></p>
         <ul>
           {ROUND1_JUDGES.map((j) => (
             <li key={j.name}>

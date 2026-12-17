@@ -152,7 +152,7 @@ export const FAQS = [
   { q: 'Do I need a working prototype for Round 1?', a: 'No. Round 1 is an idea submission. You build the working solution in Round 2, at the 24-hour hackathon.' },
   { q: 'Is there a given problem statement?', a: 'You choose one of the three tracks (DeFi, Public Goods or Open Innovation) and identify your own problem statement within it.' },
   { q: 'How is Round 1 judged?', a: `On ${CRITERIA.map((c) => c.toLowerCase()).join(', ')}.` },
-  { q: 'Who judges Round 1?', a: `A panel of ${ROUND1_JUDGES.length} industry professionals from companies including Microsoft, Amazon Web Services, Apple, Wipro and Motorola Solutions. Their names and roles are listed under Selection.` },
+  { q: 'Who judges Round 1?', a: `A panel of ${ROUND1_JUDGES.length} industry professionals from companies including Microsoft, Amazon Web Services, Apple, Wipro and Motorola Solutions. Our strategic partner PurpleRain sourced the panel. Every name and role is listed under Selection.` },
   {
     q: 'How does selection work?',
     a: `From Round 1, judges shortlist ${EVENT_PER_TRACK} teams in each track, ${EVENT_SHORTLISTED} in all. Those teams RSVP and build for 24 hours at VIT Chennai in Round 2. From those ${EVENT_SHORTLISTED}, judges pick the top ${EVENT_FINALISTS} teams, who pitch to the judges for a winner and runner-up spot in each track. You can’t reach the finals without being shortlisted and attending. Every shortlisted team hacks for the full 24 hours and is welcome to stay for the closing ceremony, whether or not it reaches the finals.`,
