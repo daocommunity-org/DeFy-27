@@ -8,7 +8,7 @@ import { DotMatrix, GlyphField, PixelCluster } from '../components/Pixel'
 import { Accordion, CountUp, Frame, RegisterButton, SectionHead, Stars } from '../components/ui'
 import { LINKS } from '../config/links'
 import { DEFY26 } from '../data/archive'
-import { AGENDA, EVENT, FAQS, PEOPLE, PILLARS, ROUNDS, TRACKS } from '../data/event'
+import { AGENDA, EVENT, FAQS, PEOPLE, PILLARS, ROUND1_JUDGES, ROUNDS, TRACKS } from '../data/event'
 import { ALL_BRANDS, COMMUNITY, CURRENT_SPONSORS, ORGANIZERS, type CurrentSponsor } from '../data/sponsors'
 import { AUDIENCE } from '../data/sponsorship'
 import { useNow } from '../lib/hooks'
@@ -374,6 +374,16 @@ function Selection() {
       <p className="funnel__note" data-reveal>
         <strong>Important:</strong> the top {EVENT.finalists} teams are chosen only from the {EVENT.shortlisted} shortlisted teams that come to VIT Chennai and take part in the 24-hour hackathon. If your team isn&rsquo;t shortlisted in Round 1, or doesn&rsquo;t attend the hackathon, it can&rsquo;t reach the finals.
       </p>
+      <div className="r1j" id="round1-judges">
+        <p className="r1j__k">Judges for the Round 1 shortlist</p>
+        <ul>
+          {ROUND1_JUDGES.map((j) => (
+            <li key={j.name}>
+              <span>{j.name}</span> {j.role}
+            </li>
+          ))}
+        </ul>
+      </div>
     </Frame>
   )
 }

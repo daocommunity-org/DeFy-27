@@ -120,6 +120,30 @@ export const RULES = [
   { k: 'Photos', v: 'DeFy’27 and MLH take photos and videos at the venue and may publish them. By attending, you agree to this.' },
 ]
 
+/** Judges for the Round 1 shortlist. Kept low-key on purpose: names and job roles only. */
+export const ROUND1_JUDGES = [
+  { name: 'Salil Shete', role: 'Associate Director, Business Analytics, Stellantis Financial Services' },
+  { name: 'Shraddha Mehta', role: 'Associate Director, Stellantis Financial Services' },
+  { name: 'Sravani Nagaruru', role: 'Senior QA Engineer, Advanity Technologies' },
+  { name: 'Kameswara Prasad Mukkamala', role: 'Solution Architect & Technical Lead, Wipro' },
+  { name: 'Saranya Saktikumar', role: 'Technical Lead & Solution Architect' },
+  { name: 'Aswath Narayan Murthy', role: 'Data Analyst II, Healthcare Analytics, Centene Corporation' },
+  { name: 'Vinuraj Vasudevapanicker Santhakumari', role: 'Principal Software Engineer, Microsoft' },
+  { name: 'Nikita Dhole', role: 'Senior Software Engineer, Microsoft' },
+  { name: 'Nikunj Gajjar', role: 'Principal Software Engineer, Motorola Solutions' },
+  { name: 'Srinivasan Ramkumar', role: 'CRM Architect, Eureka Infotech' },
+  { name: 'Rachal Ajjamada Jaya', role: 'Senior Business Analyst, Micron Technology' },
+  { name: 'Ashok Apati', role: 'Digital Transformation Leader & Integration Lead' },
+  { name: 'Pranati Abhyankar', role: 'Lead Analyst, Oracle ERP, Sherwin-Williams' },
+  { name: 'Vibha Nair', role: 'Software Engineer (Application Architect), Sunray Enterprise' },
+  { name: 'Naresh Padakanti', role: 'SAP Performance Engineer, Apple' },
+  { name: 'Mohammad Khaliquzzama', role: 'Senior Telecom Engineer' },
+  { name: 'Sadiskumar Vivekanandhan', role: 'Technical Project Lead, Acer America' },
+  { name: 'Vamshi Krishna Kodithyala', role: 'Salesforce Development Manager, Archer Daniels Midland' },
+  { name: 'Revanth Chimmani', role: 'Software Development Engineer II, Amazon Web Services' },
+  { name: 'Antony Ronald Reagan Panguraj', role: 'Senior Front End Engineer' },
+]
+
 export const FAQS = [
   { q: 'I’ve registered. What do I do now?', a: `Check that all your teammates have joined on Unstop, pick a track, then answer the Round 1 questions there. Submit by ${EVENT.submissionsCloseLabel}. Registering alone doesn’t enter you into shortlisting.` },
   { q: 'Is Round 1 online or offline?', a: 'Online. It is running now on Unstop, so you don’t need to travel for it. Only Round 2, the final round, is held in person at VIT Chennai.' },
@@ -128,6 +152,7 @@ export const FAQS = [
   { q: 'Do I need a working prototype for Round 1?', a: 'No. Round 1 is an idea submission. You build the working solution in Round 2, at the 24-hour hackathon.' },
   { q: 'Is there a given problem statement?', a: 'You choose one of the three tracks (DeFi, Public Goods or Open Innovation) and identify your own problem statement within it.' },
   { q: 'How is Round 1 judged?', a: `On ${CRITERIA.map((c) => c.toLowerCase()).join(', ')}.` },
+  { q: 'Who judges Round 1?', a: `A panel of ${ROUND1_JUDGES.length} industry professionals from companies including Microsoft, Amazon Web Services, Apple, Wipro and Motorola Solutions. Their names and roles are listed under Selection.` },
   {
     q: 'How does selection work?',
     a: `From Round 1, judges shortlist ${EVENT_PER_TRACK} teams in each track, ${EVENT_SHORTLISTED} in all. Those teams RSVP and build for 24 hours at VIT Chennai in Round 2. From those ${EVENT_SHORTLISTED}, judges pick the top ${EVENT_FINALISTS} teams, who pitch to the judges for a winner and runner-up spot in each track. You can’t reach the finals without being shortlisted and attending. Every shortlisted team hacks for the full 24 hours and is welcome to stay for the closing ceremony, whether or not it reaches the finals.`,

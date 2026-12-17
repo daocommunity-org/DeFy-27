@@ -1570,3 +1570,13 @@ html.lenis, html.lenis body { height: auto; }
   .hx__lead .hx__logos { gap: 22px !important; flex-wrap: wrap; }
   .hx__band-in .hx__group:last-child { grid-column: auto; }
 }
+
+/* Round 1 judges: a quiet credit list, names and roles only */
+.r1j { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line-2); scroll-margin-top: 130px; }
+.r1j__k { margin: 0 0 14px; font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.r1j ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 28px; margin: 0; padding: 0; list-style: none; }
+.r1j li { font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
+.r1j li span { display: block; color: var(--ink); }
+@media (max-width: 1000px) { .r1j ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; } }
+.qsheet__panel { margin: 14px 0 0; color: var(--muted); font-size: 0.84rem; }
+.qsheet__panel a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

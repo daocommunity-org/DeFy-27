@@ -1,5 +1,5 @@
 import { LINKS } from '../config/links'
-import { CRITERIA, EVENT, QUESTIONS, RULES } from '../data/event'
+import { CRITERIA, EVENT, QUESTIONS, ROUND1_JUDGES, RULES } from '../data/event'
 import { Link } from '../lib/router'
 import { Icon } from './Icon'
 import { Frame, RegisterButton, SectionHead } from './ui'
@@ -80,6 +80,9 @@ export function Guide() {
                 <li key={c}>{c}</li>
               ))}
             </ul>
+            <p className="qsheet__panel">
+              Shortlisted by <Link to="/#round1-judges">a panel of {ROUND1_JUDGES.length} industry judges</Link>.
+            </p>
           </div>
         </div>
       </div>
