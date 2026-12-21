@@ -145,7 +145,7 @@ export const ROUND1_JUDGES = [
 ]
 
 export const FAQS = [
-  { q: 'I’ve registered. What do I do now?', a: `Check that all your teammates have joined on Unstop, pick a track, then answer the Round 1 questions there. Submit by ${EVENT.submissionsCloseLabel}. Registering alone doesn’t enter you into shortlisting.` },
+  { q: 'I’ve registered. What do I do now?', a: `Check that all your teammates have joined on Unstop, and that every member has checked in at https://checkin.daocommunity.in with the same email they used on Unstop (a different email means the registration isn’t counted). Then pick a track and answer the Round 1 questions on Unstop. Submit by ${EVENT.submissionsCloseLabel}. Registering alone doesn’t enter you into shortlisting.` },
   { q: 'Is Round 1 online or offline?', a: 'Online. It is running now on Unstop, so you don’t need to travel for it. Only Round 2, the final round, is held in person at VIT Chennai.' },
   { q: 'Does my project have to be Web3?', a: 'Yes, all projects must be Web3-based. The organisers may make an exception for an exceptionally strong project, but that is decided case by case.' },
   { q: 'What will I be asked in Round 1?', a: 'Your submission must cover five things: the problem, your solution, how it fits your track, how Web3 contributes, and its business value and real-world impact.' },

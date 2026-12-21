@@ -231,7 +231,7 @@ function Tracks() {
         <span className="xtrack__k">Bounty · open to every track</span>
         <img className="xtrack__logo" src="/logos/current/unity.svg" alt="Unity" loading="lazy" />
         <span className="xtrack__body">
-          <strong>Unity bounty.</strong> Build with Unity in your project. The best use of Unity wins a separate bounty prize, on top of the track prizes.
+          <strong>Unity bounty.</strong> Build with Unity in your project. The best project built using Unity wins a separate ₹8,000 bounty, on top of the track prizes.
         </span>
         <span className="xtrack__go">
           Explore Unity <Icon name="arrow" />
@@ -257,7 +257,8 @@ const PERKS = [
  *  plus Crouton's per-team credits, 3 tracks × ($2,000 + $1,000 + $300) = $9,900.
  *  Total $23,064. */
 const PRIZE_LINES = [
-  { k: 'Cash', v: 'Cash prizes for the winners and runners-up of the three tracks.' },
+  { k: 'Cash', v: 'Each track (DeFi, Public Goods and Open Innovation): ₹15,000 for the winner and ₹6,000 for the runner-up.' },
+  { k: 'Unity', v: '₹8,000 bounty for the best project built using Unity.' },
   { k: 'Crouton', v: 'Top 3 teams in every track: $2,000, $1,000 and $300 in Crouton Digital infrastructure credits ($9,900 in all).' },
   { k: 'ElevenLabs', v: 'Overall winning team: 3 months of Pro per member ($297 each). Best project built with ElevenLabs: 3 months of Scale per member ($897 each).' },
   { k: 'Adaption', v: 'Adaption bounty winner: $1,000 in credits and 3 months of Builder access per member, plus Adaption swag.' },
@@ -271,10 +272,10 @@ function Prizes() {
       <div className="prizes">
         <div className="pool chamfer" data-reveal>
           <span className="pool__k">Prize pool</span>
-          {/* ₹50,000 cash + $23,064 in credits ≈ ₹21.9 lakh at ₹92.8/$ (8 Dec 2026); shown as 20 lakh+ to stay true if the rate moves. */}
+          {/* Cash: 3 × (₹15,000 + ₹6,000) + ₹8,000 Unity bounty = ₹71,000, plus $23,064 in credits ≈ ₹21.4 lakh+ at ₹92.8/$; shown as 20 lakh+ to stay true if the rate moves. */}
           <span className="pool__v">₹20 Lakh+</span>
           <span className="pool__plus">in cash and sponsor credits</span>
-          <span className="pool__s">Cash for a winner and a runner-up in each track, Crouton credits for the top 3 in each track, plus ElevenLabs and Adaption prizes for every member of the winning teams.</span>
+          <span className="pool__s">The pool is cash plus sponsor credits, so not all of it is cash. Credits come from ElevenLabs, Adaption, Crouton Digital and other sponsors.</span>
           <ul className="pool__list">
             {PRIZE_LINES.map((p) => (
               <li key={p.k}>

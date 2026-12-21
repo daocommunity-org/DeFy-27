@@ -23,6 +23,13 @@ export function Guide() {
           <ol className="guide__steps">
             <li>Form a team of 4–6 and get every member registered on Unstop.</li>
             <li>
+              <strong>Required:</strong> every member checks in at{' '}
+              <a href={LINKS.checkin} target="_blank" rel="noopener noreferrer">
+                checkin.daocommunity.in
+              </a>{' '}
+              using the same email they registered with on Unstop. If it doesn&rsquo;t match, your registration won&rsquo;t be counted.
+            </li>
+            <li>
               <strong>Required:</strong> every member signs up for BharatLiquid, our strategic partner, through{' '}
               <a href={LINKS.bharatliquidReferral} target="_blank" rel="noopener noreferrer">
                 our DeFy&rsquo;27 link

@@ -13,6 +13,8 @@ export const LINKS = {
   whatsappCommunity: 'https://chat.whatsapp.com/HM7x66noOUj1Ab8qtXXOqP' as string | null,
   /** Heap Heap Hurray signup (their tracking link for our site and socials; signups are counted through it). */
   newsletter: 'https://dub.sh/i7rsRPz',
+  /** Participant check-in. Every member checks in with the same email they used on Unstop. */
+  checkin: 'https://checkin.daocommunity.in',
   /** BharatLiquid referral link (our strategic partner; sign-ups are tracked through it). Required step for every participant. */
   bharatliquidReferral: 'https://www.bharatliquid.xyz/?ref=A660FF4AD5',
   /** ElevenLabs hacker guide (their docs links + hacker feedback form). Share with every participant. */
