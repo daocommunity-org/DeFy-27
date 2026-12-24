@@ -1,5 +1,5 @@
 import { LINKS } from '../config/links'
-import { CRITERIA, EVENT, QUESTIONS, ROUND1_JUDGES, RULES } from '../data/event'
+import { CRITERIA, EVENT, QUESTIONS, ROUND1_JUDGES, RULES, SUBMISSIONS_OPEN } from '../data/event'
 import { Link } from '../lib/router'
 import { Icon } from './Icon'
 import { Frame, RegisterButton, SectionHead } from './ui'
@@ -14,14 +14,22 @@ export function Guide() {
         n="02"
         eyebrow="How it works"
         title="What you need to do"
-        sub="There are two rounds. Round 1 was online and is now closed. Teams that qualify are invited to Round 2, the final round, in person at VIT Chennai."
+        sub="There are two rounds. Round 1 is online. Teams that qualify are invited to Round 2, the final round, in person at VIT Chennai."
       />
 
       <div className="guide__top">
         <div className="guide__do">
-          <h3 className="guide__h">Round 1, now closed</h3>
+          <h3 className="guide__h">{SUBMISSIONS_OPEN ? 'Round 1, online now' : 'Round 1, now closed'}</h3>
           <p className="guide__next">
-            Registrations and submissions closed on <strong>{EVENT.submissionsCloseLabel}</strong>. This is what each team had to do:
+            {SUBMISSIONS_OPEN ? (
+              <>
+                Team registrations are closed. Registered teams can still submit until <strong>{EVENT.submissionsCloseLabel}</strong>.
+              </>
+            ) : (
+              <>
+                Submissions closed on <strong>{EVENT.submissionsCloseLabel}</strong>. This is what each team had to do:
+              </>
+            )}
           </p>
           <ol className="guide__steps">
             <li>Form a team of 4–6 and get every member registered on Unstop.</li>
@@ -72,8 +80,8 @@ export function Guide() {
         <div className="qsheet chamfer" id="questions">
           <div className="qsheet__head">
             <span className="qsheet__k">Round 1 · submission</span>
-            <h3 className="guide__h">What your answers had to cover</h3>
-            <p>Every submission had to cover all five.</p>
+            <h3 className="guide__h">What your answers must cover</h3>
+            <p>Every submission must cover all five.</p>
           </div>
           <ol className="qsheet__list">
             {QUESTIONS.map(({ q, help }, i) => (

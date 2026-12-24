@@ -8,7 +8,7 @@ import { DotMatrix, GlyphField, PixelCluster } from '../components/Pixel'
 import { Accordion, CountUp, Frame, RegisterButton, SectionHead, Stars } from '../components/ui'
 import { LINKS } from '../config/links'
 import { DEFY26 } from '../data/archive'
-import { AGENDA, EVENT, FAQS, PEOPLE, PILLARS, ROUND1_JUDGES, ROUNDS, TRACKS } from '../data/event'
+import { AGENDA, EVENT, FAQS, PEOPLE, PILLARS, ROUND1_JUDGES, ROUNDS, SUBMISSIONS_OPEN, TRACKS } from '../data/event'
 import { ALL_BRANDS, COMMUNITY, CURRENT_SPONSORS, ORGANIZERS, type CurrentSponsor } from '../data/sponsors'
 import { AUDIENCE } from '../data/sponsorship'
 import { useNow } from '../lib/hooks'
@@ -47,9 +47,9 @@ function Hero() {
       </div>
 
       <div className="wrap hx__top">
-        <a className="hx__status" href="/#selection">
+        <a className="hx__status" href={SUBMISSIONS_OPEN ? LINKS.register ?? '/#guide' : '/#selection'} {...(SUBMISSIONS_OPEN && LINKS.register ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           <span className="hx__dot" aria-hidden="true" />
-          Registrations closed <i>·</i> <b>shortlist next</b>
+          Regs closed <i>·</i> <b>{SUBMISSIONS_OPEN ? 'submit by 11:59 PM' : 'shortlist next'}</b>
         </a>
         <ul className="hx__facts">
           {FACTS.map((f) => (
@@ -643,7 +643,7 @@ function FinalCall() {
         <div className="final__card chamfer" data-reveal>
           <p className="final__k">Block #027 is sealed</p>
           <h2 className="final__t">Registrations are closed.</h2>
-          <p className="final__s">Registrations and Round 1 submissions closed on {EVENT.registrationClosesLabel}. Thank you to every team that entered. The top {EVENT.perTrack} teams per track build at VIT Chennai for 24 hours, and the top {EVENT.finalists} pitch for a winner and runner-up in each track.</p>
+          <p className="final__s">Team registrations closed on {EVENT.registrationClosesLabel}. {SUBMISSIONS_OPEN ? `Already registered? Submit Round 1 on Unstop by ${EVENT.submissionsCloseLabel}.` : 'Thank you to every team that entered.'} The top {EVENT.perTrack} teams per track build at VIT Chennai for 24 hours, and the top {EVENT.finalists} pitch for a winner and runner-up in each track.</p>
           <div className="final__cta">
             <RegisterButton size="lg" />
           </div>

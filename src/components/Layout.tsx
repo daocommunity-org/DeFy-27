@@ -25,18 +25,18 @@ function Brand() {
   )
 }
 
-/** Sticky notice above the nav while registrations are open: a live
- *  countdown to the close, linking straight to the registration page. */
+/** Sticky notice above the nav for registered teams: a live countdown to the
+ *  Round 1 submission deadline, linking to Unstop. Hides itself afterwards. */
 function RegBar() {
   const now = useNow(1000)
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
-  const open = now < EVENT.registrationCloses
+  const open = now < EVENT.submissionsClose
   useEffect(() => {
     document.documentElement.style.setProperty('--bar-h', open ? '' : '0px')
   }, [open])
   if (!open) return null
-  const s = Math.max(0, Math.floor((EVENT.registrationCloses - now) / 1000))
+  const s = Math.max(0, Math.floor((EVENT.submissionsClose - now) / 1000))
   const d = Math.floor(s / 86400)
   const h = Math.floor(s / 3600) % 24
   const m = Math.floor(s / 60) % 60
@@ -48,12 +48,12 @@ function RegBar() {
     <a className={`regbar${d < 7 ? ' regbar--hot' : ''}`} href={href} {...(LINKS.register ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       <span className="regbar__in">
         <span className="live" aria-hidden="true" />
-        <strong>Deadline extended: registrations close {EVENT.registrationClosesShort}</strong>
-        <span className="regbar__cd" role="timer" aria-label={`${d} days ${h} hours left to register`}>
+        <strong>Registered teams: submit Round 1 by 11:59 PM tonight</strong>
+        <span className="regbar__cd" role="timer" aria-label={`${d} days ${h} hours left to submit`}>
           {left} left
         </span>
         <span className="regbar__go">
-          Register now <Icon name="arrow" />
+          Submit <Icon name="arrow" />
         </span>
       </span>
     </a>
