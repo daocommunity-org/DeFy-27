@@ -17,14 +17,15 @@ export const EVENT = {
   perTrack: 10,
   shortlisted: 30,
   finalists: 10,
-  /** Registrations on Unstop close at the end of this day (IST). */
-  registrationCloses: new Date('2026-12-24T23:59:59+05:30').getTime(),
-  registrationClosesLabel: '24 December 2026',
+  /** Registrations and Round 1 submissions closed at 6:30 PM IST on 24 Dec. Set true to bring the Register buttons back. */
+  registrationOpen: false as boolean,
+  registrationCloses: new Date('2026-12-24T18:30:00+05:30').getTime(),
+  registrationClosesLabel: '24 December 2026, 6:30 PM IST',
   registrationClosesShort: '24 Dec',
   /** Round 1 (idea submission) window, as set on Unstop. */
   submissionsOpen: new Date('2026-11-11T23:59:00+05:30').getTime(),
-  submissionsClose: new Date('2026-12-24T23:59:00+05:30').getTime(),
-  submissionsCloseLabel: '24 December 2026, 11:59 PM IST',
+  submissionsClose: new Date('2026-12-24T18:30:00+05:30').getTime(),
+  submissionsCloseLabel: '24 December 2026, 6:30 PM IST',
   // TODO(ops): confirm the hacking start and end hours.
   start: new Date('2027-01-09T09:00:00+05:30').getTime(),
   end: new Date('2027-01-10T20:00:00+05:30').getTime(),
@@ -145,8 +146,9 @@ export const ROUND1_JUDGES = [
 ]
 
 export const FAQS = [
-  { q: 'I’ve registered. What do I do now?', a: `Check that all your teammates have joined on Unstop, and that every member has checked in at https://checkin.daocommunity.in with the same email they used on Unstop (a different email means the registration isn’t counted). Then pick a track and answer the Round 1 questions on Unstop. Submit by ${EVENT.submissionsCloseLabel}. Registering alone doesn’t enter you into shortlisting.` },
-  { q: 'Is Round 1 online or offline?', a: 'Online. It is running now on Unstop, so you don’t need to travel for it. Only Round 2, the final round, is held in person at VIT Chennai.' },
+  { q: 'Can I still register?', a: `No. Registrations closed on ${EVENT.registrationClosesLabel}.` },
+  { q: 'I’ve registered. What do I do now?', a: `Registrations and Round 1 submissions closed on ${EVENT.submissionsCloseLabel}. Only teams that submitted by then are considered for shortlisting. Make sure every member has checked in at https://checkin.daocommunity.in with the same email they used on Unstop (a different email means the registration isn’t counted). Shortlisted teams will be notified.` },
+  { q: 'Is Round 1 online or offline?', a: 'Online. It ran on Unstop and is now closed. Only Round 2, the final round, is held in person at VIT Chennai.' },
   { q: 'Does my project have to be Web3?', a: 'Yes, all projects must be Web3-based. The organisers may make an exception for an exceptionally strong project, but that is decided case by case.' },
   { q: 'What will I be asked in Round 1?', a: 'Your submission must cover five things: the problem, your solution, how it fits your track, how Web3 contributes, and its business value and real-world impact.' },
   { q: 'Do I need a working prototype for Round 1?', a: 'No. Round 1 is an idea submission. You build the working solution in Round 2, at the 24-hour hackathon.' },
@@ -162,7 +164,7 @@ export const FAQS = [
   { q: 'Who can take part?', a: 'Undergraduate and postgraduate students, including engineering, management, arts, commerce, sciences, law and medical.' },
   { q: 'How big can my team be?', a: 'Teams of 4 to 6. Mix developers, designers and someone who can pitch the business: judges score both.' },
   { q: 'Is there an entry fee?', a: 'No. Registering and competing are both free.' },
-  { q: 'When and where is DeFy’27?', a: `Round 1 is online until ${EVENT.submissionsCloseLabel}. Round 2 runs 9–10 January 2027 at Kasturba Auditorium, VIT Chennai. Dates are tentative: any change will be announced on Unstop.` },
+  { q: 'When and where is DeFy’27?', a: `Round 1 was online and closed on ${EVENT.submissionsCloseLabel}. Round 2 runs 9–10 January 2027 at Kasturba Auditorium, VIT Chennai. Dates are tentative: any change will be announced on Unstop.` },
   { q: 'What do the top 10 teams pitch?', a: 'Both the working prototype and the business behind it, in an investor-style pitch to the judges. The judges then pick a winner and a runner-up in each track.' },
   { q: 'Can I use AI tools?', a: 'Yes. You may use generative AI and LLM tools, such as ChatGPT, Claude or GitHub Copilot, to build your project.' },
   { q: 'Will I be photographed?', a: 'Yes. DeFy’27 and Major League Hacking (MLH) take photos and videos at the venue and may publish them on their websites and social media. By attending, you agree to this.' },

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { LINKS } from '../config/links'
+import { EVENT } from '../data/event'
 import type { Brand } from '../data/sponsors'
 import { useCountUp, useInView } from '../lib/hooks'
 import { Link } from '../lib/router'
@@ -82,6 +83,7 @@ export function RegisterButton({ variant = 'lime', label = LINKS.register ? `Reg
       <Icon name="arrow" className="btn__ico" />
     </>
   )
+  if (!EVENT.registrationOpen) return <span className={`btn btn--closed${size ? ` btn--${size}` : ''}`}>{label === 'Register' ? 'Closed' : 'Registrations closed'}</span>
   if (LINKS.register)
     return (
       <a className={cls} href={LINKS.register} target="_blank" rel="noopener noreferrer">

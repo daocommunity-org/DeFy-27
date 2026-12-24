@@ -188,7 +188,7 @@ export function Footer() {
             </div>
             <div>
               <p className="foot__h">Get involved</p>
-              {LINKS.register ? <a href={LINKS.register} target="_blank" rel="noopener noreferrer">Register</a> : <Link to="/#register">Register</Link>}
+              {!EVENT.registrationOpen ? null : LINKS.register ? <a href={LINKS.register} target="_blank" rel="noopener noreferrer">Register</a> : <Link to="/#register">Register</Link>}
               {LINKS.whatsappCommunity && (
                 <a href={LINKS.whatsappCommunity} target="_blank" rel="noopener noreferrer">
                   WhatsApp community

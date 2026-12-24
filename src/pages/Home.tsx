@@ -38,7 +38,6 @@ const PARTNER_GROUPS = CURRENT_SPONSORS.filter((s) => s.role !== LEAD_ROLE).redu
 }, [])
 
 function Hero() {
-  const reg = LINKS.register
   return (
     <section className="hx" id="home">
       <div className="hx__art" aria-hidden="true">
@@ -48,9 +47,9 @@ function Hero() {
       </div>
 
       <div className="wrap hx__top">
-        <a className="hx__status" href={reg ?? '/#register'} {...(reg ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        <a className="hx__status" href="/#selection">
           <span className="hx__dot" aria-hidden="true" />
-          Registrations open <i>·</i> <b>extended to {EVENT.registrationClosesShort}</b>
+          Registrations closed <i>·</i> <b>shortlist next</b>
         </a>
         <ul className="hx__facts">
           {FACTS.map((f) => (
@@ -642,9 +641,9 @@ function FinalCall() {
       </div>
       <div className="wrap final__in">
         <div className="final__card chamfer" data-reveal>
-          <p className="final__k">Block #027 is open</p>
-          <h2 className="final__t">Registrations are open.</h2>
-          <p className="final__s">Free entry. Teams of 4–6. Register by {EVENT.registrationClosesLabel} and submit your idea in Round 1. The top {EVENT.perTrack} teams per track build at VIT Chennai for 24 hours, and the top {EVENT.finalists} pitch for a winner and runner-up in each track.</p>
+          <p className="final__k">Block #027 is sealed</p>
+          <h2 className="final__t">Registrations are closed.</h2>
+          <p className="final__s">Registrations and Round 1 submissions closed on {EVENT.registrationClosesLabel}. Thank you to every team that entered. The top {EVENT.perTrack} teams per track build at VIT Chennai for 24 hours, and the top {EVENT.finalists} pitch for a winner and runner-up in each track.</p>
           <div className="final__cta">
             <RegisterButton size="lg" />
           </div>
