@@ -62,5 +62,6 @@ export const CURRENT_SPONSORS: CurrentSponsor[] = [
   { name: 'CodeCrafters', logo: L('current/codecrafters.svg'), href: 'https://codecrafters.io', tier: 'partner', role: 'Developer Tools Partner', weight: 2, mono: true },
   { name: 'MLH', logo: L('current/mlh.svg'), href: 'https://mlh.io', tier: 'community', role: 'Community Partner', weight: 2, mono: true },
   { name: 'Heap Heap Hurray', logo: L('current/heapheaphurray.png'), href: 'https://dub.sh/i7rsRPz', tier: 'media', role: 'Newsletter Partner', weight: 2 },
+  { name: 'Modisconto', logo: L('current/modisconto.svg'), href: 'https://www.modisconto.com', tier: 'partner', role: 'Merch Partner', weight: 2, mono: true },
 ]
 
