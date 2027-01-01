@@ -194,6 +194,7 @@ export function Footer() {
                   WhatsApp community
                 </a>
               )}
+              <Link to="/shortlisted">Shortlisted teams guide</Link>
               {LINKS.shortlistedTeams && (
                 <a href={LINKS.shortlistedTeams} target="_blank" rel="noopener noreferrer">
                   Shortlisted teams

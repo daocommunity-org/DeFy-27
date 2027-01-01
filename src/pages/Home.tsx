@@ -5,7 +5,7 @@ import { Gallery } from '../components/Gallery'
 import { Guide } from '../components/Guide'
 import { Wire } from '../components/Wire'
 import { DotMatrix, GlyphField, PixelCluster } from '../components/Pixel'
-import { Accordion, CountUp, Frame, RegisterButton, SectionHead, Stars } from '../components/ui'
+import { Accordion, Button, CountUp, Frame, RegisterButton, SectionHead, Stars } from '../components/ui'
 import { LINKS } from '../config/links'
 import { DEFY26 } from '../data/archive'
 import { AGENDA, EVENT, FAQS, PEOPLE, PILLARS, ROUND1_JUDGES, ROUNDS, SUBMISSIONS_OPEN, TRACKS } from '../data/event'
@@ -49,7 +49,7 @@ function Hero() {
       <div className="wrap hx__top">
         <a className="hx__status" href={SUBMISSIONS_OPEN ? LINKS.register ?? '/#guide' : '/#selection'} {...(SUBMISSIONS_OPEN && LINKS.register ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           <span className="hx__dot" aria-hidden="true" />
-          Regs closed <i>·</i> <b>{SUBMISSIONS_OPEN ? 'submit by 11:59 PM' : 'shortlist next'}</b>
+          Regs closed <i>·</i> <b>{SUBMISSIONS_OPEN ? 'submit by 11:59 PM' : 'shortlisting on'}</b>
         </a>
         <ul className="hx__facts">
           {FACTS.map((f) => (
@@ -73,7 +73,9 @@ function Hero() {
             24 hours to build the next block of Web3, <span className="lime">and the business that runs on it.</span>
           </p>
           <div className="hx__cta">
-            <RegisterButton size="lg" />
+            <Button to="/shortlisted" size="lg" icon="right">
+              Shortlisted? Click here
+            </Button>
             <Link to="/sponsor" className="hero__link">
               Sponsor DeFy&rsquo;27 <Icon name="arrow" />
             </Link>

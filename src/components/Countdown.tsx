@@ -21,7 +21,7 @@ export function Countdown({ compact = false }: { compact?: boolean }) {
   if (phase === 'done')
     return (
       <div className="cd cd--state">
-        <span className="cd__state">That&rsquo;s a wrap. See you at DeFy&rsquo;28.</span>
+        <span className="cd__state">{now < EVENT.closes ? 'Hacking is over. Finals are on.' : 'That’s a wrap. See you at DeFy’28.'}</span>
       </div>
     )
 

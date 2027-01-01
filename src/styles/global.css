@@ -1594,3 +1594,81 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media (max-width: 1100px) { .hx__band-in .hx__group:last-child { grid-column: 1 / -1; padding-left: 0; } }
 @media (max-width: 760px) { .hx__band-in .hx__group:last-child { padding-left: var(--gut-l) !important; } }
+
+/* /shortlisted: timings, routes, buses and hotels for teams travelling in */
+.sl .display { max-width: 22ch; }
+.sl__key { list-style: none; margin: clamp(32px, 4vw, 52px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line-2); }
+.sl__key li { padding: 20px 24px; color: var(--muted); font-size: 0.92rem; }
+.sl__key li:first-child { padding-left: 0; }
+.sl__key li + li { border-left: 1px solid var(--line-2); }
+.sl__key span { display: block; font-size: 0.86rem; }
+.sl__key b { display: block; margin: 6px 0 4px; font-size: 1.16rem; font-weight: 600; color: var(--ink); }
+.sl__key li:first-child b { color: var(--lime); }
+.sl__jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.sl__jump a { padding: 11px 16px; border: 1px solid var(--line-2); color: var(--ink); text-decoration: none; font-size: 0.92rem; transition: border-color 0.2s, color 0.2s; }
+.sl__jump a:hover { border-color: var(--lime); color: var(--lime); }
+.sl__h { margin: 0 0 14px; font-family: var(--f-body); font-size: 1.06rem; font-weight: 600; color: var(--ink); }
+.sl__days, .sl__venue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 88px); }
+.sl__rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+.sl__rows li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.sl__t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sl__rows b { font-weight: 500; }
+.sl__rows p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+.sl__rows .is-hl b, .sl__rows .is-hl .sl__t { color: var(--lime); font-weight: 600; }
+.sl__addr { margin: 0 0 22px; max-width: 34ch; font-size: 1.16rem; line-height: 1.5; }
+.sl__warn { margin: 26px 0 0; max-width: 48ch; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+.sl__warn b, .sl__tip b { color: var(--ink); }
+.sl__near { margin: 0; border-top: 1px solid var(--line-2); }
+.sl__near div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.sl__near dd { margin: 0; white-space: nowrap; color: var(--lime); font-variant-numeric: tabular-nums; }
+.sl__routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sl__route { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line-2); background: var(--bg-2); scroll-margin-top: 20px; }
+.sl__route header { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.sl__route h3 { margin: 0; font-family: var(--f-body); font-size: 1.2rem; font-weight: 600; }
+.sl__route header span { white-space: nowrap; color: var(--muted); font-size: 0.92rem; }
+.sl__route ol { flex: 1; margin: 16px 0 18px; padding-left: 20px; }
+.sl__route li { padding-left: 6px; line-height: 1.55; }
+.sl__route li + li { margin-top: 9px; }
+.sl__route li::marker { color: var(--lime); font-weight: 600; }
+.sl__allow { margin: 0; padding-top: 14px; border-top: 1px solid var(--line-2); color: var(--lime); font-weight: 600; }
+.sl__cab { margin: 6px 0 16px; color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+.sl__route > a { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 0; color: var(--ink); text-underline-offset: 4px; }
+.sl__route > a svg { width: 15px; height: 15px; color: var(--lime); }
+.sl__tip { margin: 26px 0 0; max-width: 72ch; color: var(--muted); line-height: 1.6; }
+.sl__tip a { color: var(--ink); text-underline-offset: 4px; }
+.sl__buses, .sl__hotels { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+.sl__buses li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.sl__no { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sl__buses .is-hl .sl__no { color: var(--lime); font-size: 2rem; }
+.sl__buses strong { font-weight: 600; }
+.sl__buses p, .sl__hotels p { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+.sl__hotels li { display: grid; grid-template-columns: minmax(0, 1fr) 150px 220px; gap: 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.sl__hotels b { font-weight: 600; font-size: 1.06rem; }
+.sl__km { color: var(--lime); }
+.sl__links { display: flex; justify-content: flex-end; gap: 20px; }
+.sl__links a { padding: 8px 0; color: var(--ink); text-underline-offset: 4px; white-space: nowrap; }
+.sl__help { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sl__call { padding: 20px 22px; border: 1px solid var(--line-2); color: var(--ink); text-decoration: none; transition: border-color 0.2s; min-width: 0; }
+.sl__call:hover { border-color: var(--lime); }
+.sl__call span { display: block; color: var(--muted); font-size: 0.92rem; }
+.sl__call b { display: block; margin-top: 6px; font-weight: 600; font-size: 1.06rem; overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  .sl__routes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl__key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl__key li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .sl__key li:nth-child(n + 3) { border-top: 1px solid var(--line-2); }
+}
+@media (max-width: 700px) {
+  .sl__days, .sl__venue, .sl__routes, .sl__help { grid-template-columns: minmax(0, 1fr); }
+  .sl__key li { padding: 16px 0 16px 16px; font-size: 0.86rem; }
+  .sl__key b { font-size: 1rem; }
+  .sl__route { padding: 20px; }
+  .sl__rows li { grid-template-columns: 88px minmax(0, 1fr); }
+  .sl__buses li { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
+  .sl__no { font-size: 1.2rem; }
+  .sl__buses .is-hl .sl__no { font-size: 1.6rem; }
+  .sl__hotels li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .sl__links { justify-content: flex-start; }
+}
+@media (max-width: 760px) { .hx__cta .btn { padding: 0 18px; font-size: 0.68rem; white-space: nowrap; } }
+@media (max-width: 350px) { .hx__cta .btn { justify-content: center; } .hx__cta .btn__ico { display: none; } }

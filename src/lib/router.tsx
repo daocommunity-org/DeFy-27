@@ -6,8 +6,8 @@ import { createContext, useCallback, useContext, useEffect, useState, type Ancho
 declare const __HASH_ROUTER__: boolean
 const HASH_MODE = typeof __HASH_ROUTER__ !== 'undefined' && __HASH_ROUTER__
 
-export type Route = '/' | '/sponsor' | '/archive' | '404'
-const KNOWN: Route[] = ['/', '/sponsor', '/archive']
+export type Route = '/' | '/sponsor' | '/archive' | '/shortlisted' | '404'
+const KNOWN: Route[] = ['/', '/sponsor', '/archive', '/shortlisted']
 
 function readRoute(): Route {
   const raw = HASH_MODE ? '/' + location.hash.replace(/^#/, '') : location.pathname.replace(/\/+$/, '') || '/'

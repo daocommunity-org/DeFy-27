@@ -55,10 +55,10 @@ export function SectionHead({ eyebrow, title, sub, aside, n }: { eyebrow: string
   )
 }
 
-type BtnProps = { to?: string; href?: string; variant?: 'lime' | 'ghost' | 'dark' | 'dark-ghost' | 'ink'; icon?: string; children: ReactNode; download?: boolean }
+type BtnProps = { size?: 'lg'; to?: string; href?: string; variant?: 'lime' | 'ghost' | 'dark' | 'dark-ghost' | 'ink'; icon?: string; children: ReactNode; download?: boolean }
 
-export function Button({ to, href, variant = 'lime', icon, children, download }: BtnProps) {
-  const cls = `btn btn--${variant}`
+export function Button({ to, href, variant = 'lime', icon, children, download, size }: BtnProps) {
+  const cls = `btn btn--${variant}${size ? ` btn--${size}` : ''}`
   const inner = (
     <>
       <span>{children}</span>

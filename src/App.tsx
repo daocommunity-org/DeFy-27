@@ -7,6 +7,7 @@ import { SiteMotion } from './lib/motion'
 import { RouterProvider, useRouter, type Route } from './lib/router'
 import Archive from './pages/Archive'
 import Home from './pages/Home'
+import Shortlisted from './pages/Shortlisted'
 import Sponsor from './pages/Sponsor'
 
 const SITE = 'https://defy27.vercel.app'
@@ -26,6 +27,11 @@ const META: Record<Route, { title: string; description: string; path: string }> 
     title: "Past editions · DeFy'27",
     description: 'DeFy by the numbers: 1,500+ team submissions, builders from IITs, NITs, BITS and 90+ engineering colleges, and the brands that backed it.',
     path: '/archive',
+  },
+  '/shortlisted': {
+    title: "Shortlisted teams: timings, travel and hotels · DeFy'27",
+    description: "Event timings, how to reach VIT Chennai from the airport, Egmore and Central, which bus to take, and hotels nearby, for DeFy'27 shortlisted teams.",
+    path: '/shortlisted',
   },
   '404': { title: "Page not found · DeFy'27", description: 'This page does not exist.', path: '/' },
 }
@@ -66,6 +72,7 @@ function Pages() {
       {route === '/' && <Home />}
       {route === '/sponsor' && <Sponsor />}
       {route === '/archive' && <Archive />}
+      {route === '/shortlisted' && <Shortlisted />}
       {route === '404' && <NotFound />}
     </main>
   )

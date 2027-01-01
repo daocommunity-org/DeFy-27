@@ -26,9 +26,10 @@ export const EVENT = {
   submissionsOpen: new Date('2026-11-11T23:59:00+05:30').getTime(),
   submissionsClose: new Date('2026-12-24T23:59:00+05:30').getTime(),
   submissionsCloseLabel: '24 December 2026, 11:59 PM IST',
-  // TODO(ops): confirm the hacking start and end hours.
-  start: new Date('2027-01-09T09:00:00+05:30').getTime(),
-  end: new Date('2027-01-10T20:00:00+05:30').getTime(),
+  /** Hacking runs 11 AM to 11 AM; the event itself closes at 3:45 PM on Sunday (Run of Show, 9 Dec). */
+  start: new Date('2027-01-09T11:00:00+05:30').getTime(),
+  end: new Date('2027-01-10T11:00:00+05:30').getTime(),
+  closes: new Date('2027-01-10T15:45:00+05:30').getTime(),
 }
 
 /** Read once on page load: Round 1 wording switches to "closed" by itself after the deadline. */
@@ -75,7 +76,7 @@ export const ROUNDS: Round[] = [
     title: 'Pitching finals',
     body: `The top ${EVENT_FINALISTS} teams pitch their prototype and business model to the judges, who pick a winner and a runner-up in each track.`,
     from: new Date('2027-01-10T14:00:00+05:30').getTime(),
-    to: EVENT.end,
+    to: EVENT.closes,
   },
 ]
 
