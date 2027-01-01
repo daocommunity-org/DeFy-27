@@ -1,5 +1,5 @@
 // Everything on /shortlisted. Checked 1 Jan 2027.
-// Timings: DeFy'27 Run of Show (9 Dec 2026). Hotels: VIT Chennai's own list
+// Timings: organisers' schedule of 1 Jan 2027. Meal times are from the 9 Dec Run of Show. Hotels: VIT Chennai's own list
 // (chennai.vit.ac.in, Jan 2026), except where noted. Buses: MTC route pages (Sep 2026).
 // Distances are by road to the VIT Chennai main gate. "Allow" is our planning
 // estimate with waiting and traffic, not a timetable.
@@ -17,23 +17,21 @@ export const TIMINGS: { day: string; rows: { t: string; what: string; note?: str
   {
     day: 'Saturday 9 January',
     rows: [
-      { t: '7:30 AM', what: 'Check-in opens', note: 'Be at the venue before 9:30 AM. There is no entry after that.' },
-      { t: '9:30 AM', what: 'Inauguration' },
-      { t: '11:00 AM', what: 'Hacking starts', hl: true },
+      { t: '8:00 AM', what: 'Venue opens, check-in starts', note: 'Every teammate checks in at checkin.daocommunity.in with their Unstop email.' },
+      { t: '9:30 AM', what: 'Everyone must be at the venue' },
+      { t: '10:30 AM', what: 'Hacking starts', hl: true },
       { t: '1:00 PM', what: 'Lunch' },
       { t: '8:30 PM', what: 'Dinner' },
-      { t: 'Overnight', what: 'Hacking continues', note: 'The hall stays open all night.' },
     ],
   },
   {
     day: 'Sunday 10 January',
     rows: [
       { t: '7:30 AM', what: 'Breakfast' },
-      { t: '11:00 AM', what: 'Hacking ends, submissions close', hl: true },
-      { t: '12:15 PM', what: 'Top 10 announced, then lunch' },
-      { t: '1:15 PM', what: 'Final pitches' },
-      { t: '3:00 PM', what: 'Closing ceremony and prizes' },
-      { t: '3:45 PM', what: 'Event ends', note: 'Book your train, bus or flight home for the evening.' },
+      { t: '12:30 PM', what: 'Lunch' },
+      { t: '3:30 PM', what: 'Hacking ends', hl: true },
+      { t: 'Evening', what: 'Pitching finals, then prizes' },
+      { t: '6:00 PM', what: 'Event closes', note: 'Allow 2.5 hours to reach Central or Egmore when you book your trip home.' },
     ],
   },
 ]

@@ -27,16 +27,16 @@ export default function Shortlisted() {
             <li>
               <span>Be here by</span>
               <b>Sat 9 Jan, 9:30 AM</b>
-              No entry after this
+              Venue opens at 8:00 AM
             </li>
             <li>
               <span>Hacking starts</span>
-              <b>Sat 9 Jan, 11:00 AM</b>
-              24 hours, overnight
+              <b>Sat 9 Jan, 10:30 AM</b>
+              Ends Sunday, 3:30 PM
             </li>
             <li>
               <span>Event ends</span>
-              <b>Sun 10 Jan, 3:45 PM</b>
+              <b>Sun 10 Jan, 6:00 PM</b>
               After the prizes
             </li>
             <li>
@@ -150,7 +150,7 @@ export default function Shortlisted() {
       </Frame>
 
       <Frame id="stay">
-        <SectionHead n="05" eyebrow="Hotels" title="Where to stay" sub="The hall stays open all night on Saturday, so most teams only need a room for Friday night, 8 January. Book early and confirm the price by phone." />
+        <SectionHead n="05" eyebrow="Hotels" title="Where to stay" sub="If you’re travelling from outside Chennai, plan to arrive on Friday 8 January. Book early and confirm the price by phone." />
         <ul className="sl__hotels">
           {HOTELS.map((h) => (
             <li key={h.name}>

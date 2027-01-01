@@ -26,10 +26,10 @@ export const EVENT = {
   submissionsOpen: new Date('2026-11-11T23:59:00+05:30').getTime(),
   submissionsClose: new Date('2026-12-24T23:59:00+05:30').getTime(),
   submissionsCloseLabel: '24 December 2026, 11:59 PM IST',
-  /** Hacking runs 11 AM to 11 AM; the event itself closes at 3:45 PM on Sunday (Run of Show, 9 Dec). */
-  start: new Date('2027-01-09T11:00:00+05:30').getTime(),
-  end: new Date('2027-01-10T11:00:00+05:30').getTime(),
-  closes: new Date('2027-01-10T15:45:00+05:30').getTime(),
+  /** Hacking: Sat 10:30 AM to Sun 3:30 PM. The event closes by 6 PM on Sunday (organisers' schedule, 1 Jan). */
+  start: new Date('2027-01-09T10:30:00+05:30').getTime(),
+  end: new Date('2027-01-10T15:30:00+05:30').getTime(),
+  closes: new Date('2027-01-10T18:00:00+05:30').getTime(),
 }
 
 /** Read once on page load: Round 1 wording switches to "closed" by itself after the deadline. */
@@ -67,7 +67,7 @@ export const ROUNDS: Round[] = [
     title: '24-hour hackathon',
     body: `Only the ${EVENT_SHORTLISTED} shortlisted teams build here, on campus, for 24 hours. From them, judges pick the top ${EVENT_FINALISTS} teams for the finals.`,
     from: EVENT.start,
-    to: new Date('2027-01-10T14:00:00+05:30').getTime(),
+    to: EVENT.end,
   },
   {
     id: 'r3',
@@ -75,14 +75,14 @@ export const ROUNDS: Round[] = [
     when: '10 January',
     title: 'Pitching finals',
     body: `The top ${EVENT_FINALISTS} teams pitch their prototype and business model to the judges, who pick a winner and a runner-up in each track.`,
-    from: new Date('2027-01-10T14:00:00+05:30').getTime(),
+    from: EVENT.end,
     to: EVENT.closes,
   },
 ]
 
 export const AGENDA = [
   { day: 'Sat 9 Jan', items: ['Inauguration', 'Speaker sessions', 'Hacking begins', 'Initial judging', 'Overnight hacking'] },
-  { day: 'Sun 10 Jan', items: ['Final judging', 'Hacking ends', 'Top 10 pitch to the judges', 'Winner + runner-up per track'], highlight: 'Winner + runner-up per track' },
+  { day: 'Sun 10 Jan', items: ['Hacking ends', 'Final judging', 'Top 10 pitch to the judges', 'Winner + runner-up per track'], highlight: 'Winner + runner-up per track' },
 ]
 
 export const PILLARS = [
